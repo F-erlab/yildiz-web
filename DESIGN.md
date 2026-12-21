@@ -1,151 +1,137 @@
 ---
 name: Yildiz
-description: Una caja de regalo Yildiz abierta sobre la mesa.
+description: El mostrador de la joyería, con las joyas en bandejas de terciopelo café.
 colors:
-  mesa-crema: "#ECEAE6"
+  crema: "#ECEAE6"
   cafe: "#886761"
-  cafe-oscuro: "#6d524d"
-  texto: "#4a3a37"
   durazno: "#F3CFB2"
-  tinta-durazno: "#5a3329"
   coral: "#FF8D6B"
+  coral-hover: "#ffa388"
   turquesa: "#19D3C5"
   verde: "#008984"
-  verde-tinta: "#0a3d3a"
+  terciopelo: "#5d413c"
+  bandeja: "#4c332e"
+  tinta: "#3f2823"
+  tinta-suave: "#674842"
+  fondo-cajas: "#dbd6cf"
+  fondo-nombre: "#6a443d"
 typography:
   display:
     fontFamily: "Museo Sans, Mulish, Helvetica Neue, Arial, sans-serif"
-    fontSize: "3.052rem"
+    fontSize: "clamp(2.35rem, 1.3rem + 4.1vw, 4.9rem)"
     fontWeight: 900
-    lineHeight: 1.04
-    letterSpacing: "-0.02em"
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Museo Sans, Mulish, Helvetica Neue, Arial, sans-serif"
-    fontSize: "2.441rem"
+    fontSize: "clamp(1.9rem, 1.35rem + 2.1vw, 3.1rem)"
     fontWeight: 900
-    lineHeight: 1.1
-    letterSpacing: "-0.015em"
+    lineHeight: 1.06
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "Museo Sans, Mulish, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 300
-    lineHeight: 1.6
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
   label:
     fontFamily: "Museo Sans, Mulish, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 300
-    lineHeight: 1.5
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.35
 rounded:
   papel: "3px"
-  objeto: "8px"
-  pastilla: "999px"
+  muestra: "5px"
+  bandeja: "14px"
+  pastilla: "99px"
 spacing:
-  pared: "clamp(10px, 1.6vw, 20px)"
-  margen: "clamp(12px, 3.5vw, 48px)"
-  seccion: "clamp(48px, 6vw, 88px)"
+  margen: "clamp(16px, 3.4vw, 56px)"
+  hueco: "clamp(10px, 1.5vw, 24px)"
+  aire: "clamp(72px, 9vw, 136px)"
 components:
   button-primary:
-    backgroundColor: "{colors.cafe-oscuro}"
-    textColor: "{colors.mesa-crema}"
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.tinta}"
     rounded: "{rounded.pastilla}"
-    padding: "14px 26px"
+    padding: "14px 30px"
   button-primary-hover:
-    backgroundColor: "{colors.texto}"
-  nota:
-    backgroundColor: "{colors.mesa-crema}"
-    textColor: "{colors.texto}"
+    backgroundColor: "{colors.coral-hover}"
+  button-tinta:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.crema}"
+    rounded: "{rounded.pastilla}"
+    padding: "14px 30px"
+  etiqueta:
+    backgroundColor: "{colors.crema}"
+    textColor: "{colors.tinta}"
     rounded: "{rounded.papel}"
-    padding: "clamp(28px, 3.4vw, 48px)"
-  rotulo:
-    backgroundColor: "{colors.mesa-crema}"
-    textColor: "{colors.texto}"
-    rounded: "{rounded.papel}"
-    padding: "8px 14px"
+    padding: "8px 14px 9px"
 ---
 
 # Design System: Yildiz
 
 ## Overview
 
-**Creative North Star: "La caja abierta"**
+**Creative North Star: "La vitrina"**
 
-La página es una sola caja de regalo Yildiz vista desde arriba, apoyada en una mesa gris cálido. Las paredes y la tapa son de un color sólido de la marca; por dentro, el papel de estrellas; encima, tarjetas color crema con el texto. Quien visita puede cambiar el color de la caja y toda la caja cambia con las combinaciones de la guía de marca.
-
-Se rechaza a propósito la tienda de joyas típica: foto de modelo grande arriba y cuadrícula de productos debajo. Tampoco hay etiquetas en mayúsculas sobre los títulos, animaciones automáticas por sección ni relieves falsos.
+La página es el mostrador de la joyería. Las joyas descansan en bandejas hundidas de terciopelo café, con su etiqueta de papel, y se toman de ahí para ponerlas en el pedido. El pedido es una caja Yildiz del color elegido.
 
 **Key Characteristics:**
-- Un solo objeto por página, visto una vez, a una escala.
-- El color de la caja es el único elemento llamativo; el resto es tranquilo.
-- Todo el texto corrido vive sobre papel crema o sobre un forro con tinta que cumple AA.
+- La joya es lo más brillante de la pantalla; todo lo demás es mate.
+- Bandejas de tamaños distintos, nunca una cuadrícula de tarjetas iguales.
+- El coral significa comprar.
 
 ## Colors
 
-Paleta de la guía de marca Yildiz; las tintas derivadas solo existen para que el texto sea legible.
+Los colores de la guía son fijos; terciopelo, bandeja y tintas son tonos más oscuros del café de la marca.
 
-### Primary
-- **Café** (#886761): pared y tapa de la caja por defecto; logotipo sobre la mesa.
-- **Mesa crema** (#ECEAE6): fondo de la página (la mesa) y papel de las tarjetas.
+- **Terciopelo** (#5d413c) y **bandeja** (#4c332e): mostrador, cabecera y pie, con grano fino.
+- **Crema** (#ECEAE6): texto sobre terciopelo, etiquetas y panel del pedido.
+- **Coral** (#FF8D6B): solo acciones de compra y el contador con piezas.
+- **Turquesa** (#19D3C5): confirmación de "Agregado" y caja turquesa.
+- **Durazno** (#F3CFB2): fondo de la tienda y nombres de las bandejas.
+- **Café, durazno, coral y verde**: tapas de las cuatro cajas.
 
-### Secondary
-- **Durazno** (#F3CFB2): forro de la caja café y de la caja coral; pared y tapa de la caja durazno.
-- **Coral** (#FF8D6B): pared y tapa de la caja coral.
-- **Verde** (#008984): pared y tapa de la caja turquesa.
-- **Turquesa** (#19D3C5): forro de la caja turquesa; logotipo sobre la tapa verde.
-
-### Neutral
-- **Café oscuro** (#6d524d): botones, títulos sobre crema, forro de la caja durazno.
-- **Texto** (#4a3a37): texto corrido sobre crema.
-- **Tinta durazno** (#5a3329) y **verde tinta** (#0a3d3a): títulos, dibujos y texto sobre el forro durazno y turquesa.
-
-### Named Rules
-**The Guide Pairing Rule.** Cada caja usa la combinación de logo y fondo de la guía: crema sobre café y coral, café sobre durazno, turquesa sobre verde.
-
-**The Paper Carries Text Rule.** El texto corrido nunca va en crema sobre café (#ECEAE6 sobre #886761 da 4.2:1); va sobre papel crema o sobre un forro con su tinta propia.
+**The Coral Buys Rule.** Si no agrega, abre el catálogo o envía el pedido, no es coral.
 
 ## Typography
 
-**Display / Body:** Museo Sans según la guía de marca, con Mulish de Google Fonts como respaldo web. Una sola familia; la jerarquía sale del peso (900 títulos, 500 controles, 300 texto).
-
-### Hierarchy
-- **Display** (900, clamp hasta 3.052rem, 1.04, -0.02em): el titular de la nota.
-- **Headline** (900, clamp hasta 2.441rem, 1.1, -0.015em): títulos de sección sobre el forro.
-- **Title** (900, 1rem, 1.3): nombre de cada tipo de joya en su rótulo.
-- **Body** (300, 1rem a 1.25rem, 1.5–1.6, máx. 44ch): texto de nota, historia y preguntas.
-- **Label** (300, 0.8rem): rótulos y notas pequeñas.
+Una sola familia, Museo Sans según la guía, con Mulish como respaldo web. Peso 900 en títulos, acciones y datos; 600 en navegación; 400 en texto.
 
 ## Layout
 
-Base de 17px y escala 1.25. Cabecera y pie sobre la mesa; todo lo demás dentro de la caja, con ancho máximo de 1320px y paredes de clamp(10px, 1.6vw, 20px). La apertura es tapa + nota en dos columnas; el inserto usa cuatro columnas con compartimentos de distinto tamaño (collares 3, aretes 1, anillos 2, pulseras 2). Puntos de quiebre: 900px (una columna, inserto en dos) y 600px (inserto en una columna, navegación oculta).
+Primera pantalla en escritorio: collar grande, anillo sobre pulsera, aretes altos; debajo, titular a la izquierda y acción a la derecha. En teléfono el titular y la acción van primero. El catálogo usa cinco columnas: bandejas de dos y de tres huecos alternadas. En teléfono, las bandejas de tres se deslizan de lado.
+
+Puntos de quiebre: 1240px, 1000px y 640px.
 
 ## Elevation & Depth
 
-Sombras con desplazamiento y desenfoque, nunca halos. La caja proyecta sombra sobre la mesa y sombra interior sobre el forro; el papel proyecta sombra corta; los compartimentos son huecos con sombra interior.
-
-**Shadow Vocabulary:**
-- Objeto: `0 22px 40px -22px rgba(52,33,29,.55), 0 4px 10px -4px rgba(52,33,29,.25)` (caja y tapa).
-- Papel: `0 10px 22px -14px rgba(52,33,29,.55), 0 2px 4px -2px rgba(52,33,29,.2)` (nota, rótulos, postal, tarjeta del local).
-- Hueco: `inset 0 6px 14px -4px rgba(40,24,20,.35)`.
+Las bandejas se hunden (sombra interior arriba e izquierda, filo claro abajo). Las etiquetas y la tapa del pedido proyectan una sombra corta. La sombra de cada joya viene en su imagen, con la luz desde arriba a la izquierda.
 
 ## Shapes
 
-Papel con esquinas casi rectas (3px), objetos de cartón con 8px, botones y muestras de color redondos. La tapa (-3°), la postal (-1.5°) y la tarjeta del local (0.8°) van giradas porque descansan sueltas en la caja; la nota y los rótulos van rectos para leerse bien.
+Papel casi recto (3px), muestras de caja 5px, bandejas 14px, botones en pastilla.
 
 ## Components
 
-- **Tapa:** superficie plana del color de la pared con el logotipo grande; se desliza una vez al cargar.
-- **Nota:** papel crema con titular, selector de color de caja y acción principal "Cómo llegar a la tienda".
-- **Selector de color:** radios de 34px con anillo; marcado con anillo de color texto; foco con contorno verde.
-- **Compartimento y rótulo:** hueco del inserto con el dibujo de la joya; rótulo crema abajo a la izquierda.
-- **Botón:** pastilla café oscuro; hover color texto; al presionar escala 0.97 en 160ms.
+- **Pieza:** foto, etiqueta con nombre y precio, y botón "Agregar". Al pasar el ratón la joya se levanta 7px.
+- **Selector de caja:** muestras cuadradas en dos tonos, tapa y forro; el mismo valor en la sección Cajas y en el pedido.
+- **Pedido:** panel lateral en escritorio, hoja inferior en teléfono. La cabecera es la tapa de la caja elegida.
+
+## Motion
+
+- **Agregar:** la joya vuela en arco hasta el contador (620ms) y el contador late. No ocurre con teclado ni con movimiento reducido.
+- **Entrada:** las cuatro joyas se posan una vez al cargar (700ms, desfase de 35 a 60ms).
+- **Pedido:** entra en 420ms con `cubic-bezier(0.32, 0.72, 0, 1)` y sale en 260ms. En teléfono se cierra arrastrando la tapa; un tirón rápido basta.
+- **Presionar:** escala de 0.94 a 0.97 en 160ms con `cubic-bezier(0.23, 1, 0.32, 1)`.
+- Los efectos de puntero solo se activan con puntero fino.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** cambiar los dibujos de los compartimentos por fotos reales de las joyas cuando lleguen.
-- **Do** usar `cubic-bezier(0.23, 1, 0.32, 1)` para respuestas a la interacción y mantenerlas bajo 300ms.
-- **Do** completar dirección, horario y contacto en la tarjeta del local.
+- **Do** usar fotos cuadradas con fondo transparente y luz desde arriba a la izquierda.
+- **Do** marcar como ejemplo toda imagen que no sea una joya real.
 
 ### Don't:
-- **Don't** poner texto corrido crema sobre café (#886761).
-- **Don't** agregar relieves o biseles falsos a la caja o la tapa.
-- **Don't** agregar etiquetas en mayúsculas sobre los títulos ni animaciones que se disparen solas al hacer scroll.
+- **Don't** poner texto corrido crema sobre el café de la guía (#886761): da 4.2:1.
+- **Don't** inventar precios, materiales ni condiciones de entrega.
+- **Don't** agregar animaciones que se disparen al hacer scroll.

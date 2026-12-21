@@ -2,138 +2,285 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yildiz · Joyería</title>
-  <meta name="description" content="Joyas para regalar o para ti. Cada pieza sale de la tienda en su caja Yildiz.">
-  <meta name="theme-color" content="#ECEAE6">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yildiz · Joyería en Luque</title>
+  <meta name="description" content="Collares, anillos, aretes y pulseras. Arma tu pedido en la web, elige el color de la caja y envíalo por WhatsApp, o visítanos en Luque.">
+  <meta name="theme-color" content="#5d413c">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;500;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="pedido.js" defer></script>
 </head>
 <body>
 
   <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-  <svg width="0" height="0" class="defs" aria-hidden="true">
-    <symbol id="corazon" viewBox="0 0 24 24"><path d="M12 20.3C6 15.8 3.5 12.9 3.5 9.6c0-2.6 2-4.6 4.4-4.6 1.7 0 3.2.9 4.1 2.4.9-1.5 2.4-2.4 4.1-2.4 2.4 0 4.4 2 4.4 4.6 0 3.3-2.5 6.2-8.5 10.7z"/></symbol>
-  </svg>
-
-  <header class="mesa-cabecera">
-    <a href="./" class="marca"><img src="img/logotipo-cafe.png" alt="Yildiz, inicio" width="900" height="358"></a>
+  <header class="cabecera">
+    <a href="./" class="marca"><img src="img/logotipo-crema.png" alt="Yildiz, inicio" width="900" height="358"></a>
     <nav aria-label="Principal">
       <a href="#joyas">Joyas</a>
-      <a href="#historia">Historia</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#cajas">Cajas</a>
+      <a href="#tienda">Tienda</a>
     </nav>
-    <a href="#visita" class="boton boton--chico">Cómo llegar</a>
+    <button type="button" class="abrir-pedido" aria-haspopup="dialog">Tu pedido <span class="contador" data-contador>0</span></button>
   </header>
 
   <main id="contenido">
-    <!-- Una sola caja, vista desde arriba. El color elegido tiñe paredes, tapa y papel. -->
-    <div class="caja">
 
-      <section class="apertura" aria-labelledby="titulo">
-        <div class="tapa" aria-hidden="true">
-          <img class="tapa__logo tapa__logo--crema" src="img/logotipo-crema.png" alt="" width="900" height="358">
-          <img class="tapa__logo tapa__logo--cafe" src="img/logotipo-cafe.png" alt="" width="900" height="358">
-          <img class="tapa__logo tapa__logo--turquesa" src="img/logotipo-turquesa.png" alt="" width="900" height="358">
-        </div>
-
-        <div class="nota">
-          <h1 id="titulo">Para regalar o para ti, cada joya sale de la tienda en su caja</h1>
-          <p>Anillos, collares, aretes y pulseras. Ven a verlos en persona: eliges la pieza y el color de la caja, y te la llevas lista.</p>
-
-          <fieldset class="colores">
-            <legend>Prueba el color de la caja</legend>
-            <label class="color"><input type="radio" name="caja" id="c-cafe" checked><span class="color__muestra" style="--m: var(--cafe)"></span>Café</label>
-            <label class="color"><input type="radio" name="caja" id="c-durazno"><span class="color__muestra" style="--m: var(--durazno)"></span>Durazno</label>
-            <label class="color"><input type="radio" name="caja" id="c-coral"><span class="color__muestra" style="--m: var(--coral)"></span>Coral</label>
-            <label class="color"><input type="radio" name="caja" id="c-turquesa"><span class="color__muestra" style="--m: var(--verde)"></span>Turquesa</label>
-          </fieldset>
-
-          <div class="nota__acciones">
-            <a href="#visita" class="boton">Cómo llegar a la tienda</a>
-            <a href="#joyas" class="enlace">Ver las joyas</a>
-          </div>
-          <p class="nota__firma">give &amp; <svg class="corazon" aria-label="love" role="img"><use href="#corazon"/></svg></p>
-        </div>
-      </section>
-
-      <!-- El inserto de la caja: un compartimento con la forma de cada tipo de joya -->
-      <section id="joyas" class="inserto" aria-labelledby="joyas-titulo">
-        <div class="inserto__cabeza">
-          <h2 id="joyas-titulo">Lo que encuentras en la tienda</h2>
-          <p>Dibujos de referencia mientras llegan las fotos de cada pieza.</p>
-        </div>
-
-        <ul class="compartimentos" role="list">
-          <li class="hueco hueco--collar">
-            <svg viewBox="0 0 200 110" class="pieza" aria-hidden="true"><path d="M14 8 Q100 118 186 8"/><path class="r" d="M100 70 C102 79 105 81 113 83 C105 85 102 87 100 96 C98 87 95 85 87 83 C95 81 98 79 100 70Z"/></svg>
-            <div class="rotulo"><h3>Collares</h3><p>Cadenas finas con dijes</p></div>
-          </li>
-          <li class="hueco hueco--anillos">
-            <div class="rollo" aria-hidden="true">
-              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="34" r="15"/><path class="r" d="M30 8 C31 14 33 15 38 16 C33 17 31 18 30 24 C29 18 27 17 22 16 C27 15 29 14 30 8Z"/></svg>
-              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="30" r="16"/><circle cx="30" cy="30" r="13"/></svg>
-              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="34" r="15"/><circle class="r" cx="30" cy="17" r="3.5"/></svg>
+    <section class="mostrador" aria-labelledby="titulo">
+      <ul class="mostrador__bandejas" role="list">
+          <li class="pieza bandeja pieza--collar" data-id="collar-estrella" data-nombre="Collar con dije de estrella" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/collar-estrella.webp" alt="" width="900" height="900">
+            <div class="etiqueta">
+              <h2>Collar con dije de estrella</h2>
+              <p class="precio">Precio a confirmar</p>
             </div>
-            <div class="rotulo"><h3>Anillos</h3><p>Lisos, con piedra o con estrella</p></div>
+            <button type="button" class="agregar" aria-label="Agregar Collar con dije de estrella al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-          <li class="hueco hueco--aretes">
-            <svg viewBox="0 0 100 100" class="pieza" aria-hidden="true"><circle cx="32" cy="24" r="7"/><circle cx="68" cy="24" r="7"/><path d="M32 31 v16 M68 31 v16"/><path class="r" d="M32 49 C34 57 36 59 42 61 C36 63 34 65 32 73 C30 65 28 63 22 61 C28 59 30 57 32 49Z"/><path class="r" d="M68 49 C70 57 72 59 78 61 C72 63 70 65 68 73 C66 65 64 63 58 61 C64 59 66 57 68 49Z"/></svg>
-            <div class="rotulo"><h3>Aretes</h3><p>Colgantes y argollas</p></div>
+          <li class="pieza bandeja pieza--anillo" data-id="anillo-piedra" data-nombre="Anillo con piedra" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900">
+            <div class="etiqueta">
+              <h2>Anillo con piedra</h2>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Anillo con piedra al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-          <li class="hueco hueco--pulseras">
-            <svg viewBox="0 0 200 110" class="pieza" aria-hidden="true"><ellipse cx="100" cy="56" rx="78" ry="34"/><ellipse cx="100" cy="56" rx="70" ry="28"/><circle class="r" cx="46" cy="76" r="3.5"/><circle class="r" cx="100" cy="90" r="3.5"/><circle class="r" cx="154" cy="76" r="3.5"/></svg>
-            <div class="rotulo"><h3>Pulseras</h3><p>Eslabones, rígidas y ajustables</p></div>
+          <li class="pieza bandeja pieza--pulsera" data-id="pulsera-eslabones" data-nombre="Pulsera de eslabones" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones.webp" alt="" width="900" height="900">
+            <div class="etiqueta">
+              <h2>Pulsera de eslabones</h2>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Pulsera de eslabones al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-        </ul>
-      </section>
-
-      <section id="historia" class="historia" aria-labelledby="historia-titulo">
-        <figure class="postal">
-          <img src="img/logo-metal.jpg" alt="Logotipo de Yildiz en letras metálicas sobre una pared café" width="1314" height="876" loading="lazy">
-        </figure>
-        <div class="historia__texto">
-          <h2 id="historia-titulo">Yildiz quiere decir estrella</h2>
-          <p>Es la palabra en turco para estrella. Por eso la estrella aparece en el logo, en el papel de nuestras cajas y en muchas de las joyas.</p>
+          <li class="pieza bandeja pieza--aretes" data-id="aretes-colgantes" data-nombre="Aretes colgantes" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes.webp" alt="" width="900" height="900">
+            <div class="etiqueta">
+              <h2>Aretes colgantes</h2>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Aretes colgantes al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+      </ul>
+      <div class="mostrador__texto">
+        <h1 id="titulo">Elige tu joya y el color de su caja</h1>
+        <div class="mostrador__accion">
+          <p>Arma tu pedido aquí y envíalo por WhatsApp. Te confirmamos precio, pago y entrega. Las imágenes son de ejemplo.</p>
+          <a href="#joyas" class="boton">Ver todas las joyas</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="visita" aria-label="Visita y preguntas">
-        <div id="visita" class="tarjeta-local">
-          <img src="img/isotipo-cafe.png" alt="" width="900" height="839" class="tarjeta-local__iso" loading="lazy">
-          <h2>Visítanos en la tienda</h2>
-          <dl class="datos">
-            <div><dt>Dirección</dt><dd><address>Av. Gral. Aquino esq.<br>Luque, Paraguay</address></dd></div>
-            <div><dt>Horario</dt><dd>Lunes a sábado, 9:00 a 21:00<br>Domingo, 10:00 a 21:00</dd></div>
-            <div><dt>Teléfono</dt><dd><a href="tel:+595987895853">0987 895 853</a></dd></div>
-          </dl>
-          <a href="https://maps.app.goo.gl/eZRe1ZW715ehYtXp8" class="boton tarjeta-local__mapa" target="_blank" rel="noopener">Abrir en Google Maps</a>
-        </div>
+    <section id="joyas" class="joyas" aria-labelledby="joyas-titulo">
+      <div class="joyas__cabeza">
+        <h2 id="joyas-titulo">Todas las bandejas</h2>
+        <p>Las piezas son imágenes de ejemplo mientras llegan las fotos de cada joya.</p>
+      </div>
+      <div class="joyas__bandejas">
+        <section class="bandeja bandeja--dos" aria-labelledby="t-collares">
+          <h3 id="t-collares">Collares</h3>
+          <ul class="huecos" role="list">
+          <li class="pieza" data-id="collar-estrella" data-nombre="Collar con dije de estrella" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/collar-estrella.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Collar con dije de estrella</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Collar con dije de estrella al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="collar-redondo" data-nombre="Collar con dije redondo" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/collar-redondo.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Collar con dije redondo</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Collar con dije redondo al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          </ul>
+        </section>
+        <section class="bandeja bandeja--tres" aria-labelledby="t-anillos">
+          <h3 id="t-anillos">Anillos</h3>
+          <ul class="huecos" role="list">
+          <li class="pieza" data-id="anillo-liso" data-nombre="Anillo liso" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/anillo-liso.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Anillo liso</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Anillo liso al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="anillo-piedra" data-nombre="Anillo con piedra" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Anillo con piedra</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Anillo con piedra al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="anillo-estrella" data-nombre="Anillo con estrella" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/anillo-estrella.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Anillo con estrella</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Anillo con estrella al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          </ul>
+        </section>
+        <section class="bandeja bandeja--tres" aria-labelledby="t-pulseras">
+          <h3 id="t-pulseras">Pulseras</h3>
+          <ul class="huecos" role="list">
+          <li class="pieza" data-id="pulsera-eslabones" data-nombre="Pulsera de eslabones" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Pulsera de eslabones</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Pulsera de eslabones al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="pulsera-rigida" data-nombre="Pulsera rígida" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-rigida.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Pulsera rígida</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Pulsera rígida al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="pulsera-ajustable" data-nombre="Pulsera ajustable" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-ajustable.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Pulsera ajustable</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Pulsera ajustable al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          </ul>
+        </section>
+        <section class="bandeja bandeja--dos" aria-labelledby="t-aretes">
+          <h3 id="t-aretes">Aretes</h3>
+          <ul class="huecos" role="list">
+          <li class="pieza" data-id="aretes-colgantes" data-nombre="Aretes colgantes" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Aretes colgantes</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Aretes colgantes al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          <li class="pieza" data-id="aretes-argollas" data-nombre="Argollas" data-precio="">
+            <img class="pieza__foto" src="img/ejemplo/aretes-argollas.webp" alt="" width="900" height="900" loading="lazy">
+            <div class="etiqueta">
+              <h4>Argollas</h4>
+              <p class="precio">Precio a confirmar</p>
+            </div>
+            <button type="button" class="agregar" aria-label="Agregar Argollas al pedido"><span class="agregar__texto">Agregar</span></button>
+          </li>
+          </ul>
+        </section>
+      </div>
+    </section>
 
-        <div id="preguntas" class="preguntas">
-          <h2>Preguntas</h2>
-          <details name="faq">
-            <summary>¿Puedo elegir el color de la caja?</summary>
-            <p>Sí. En la tienda eliges entre café, durazno, coral y turquesa, según lo que haya disponible.</p>
-          </details>
-          <details name="faq">
-            <summary>¿Cómo cuido mis joyas?</summary>
-            <p>Guárdalas en su caja, lejos de la humedad. Quítatelas antes de usar perfume o crema y antes de entrar al mar o a la piscina. Para limpiarlas, usa un paño suave y seco.</p>
-          </details>
-        </div>
-      </section>
+    <section id="cajas" class="cajas" aria-labelledby="cajas-titulo">
+      <div class="cajas__fotos" aria-hidden="true">
+        <img data-caja="cafe" src="img/caja-cafe.jpg" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="durazno" src="img/caja-beige.jpg" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="coral" src="img/caja-coral.jpg" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="turquesa" src="img/caja-turquesa.jpg" alt="" width="1188" height="845" loading="lazy">
+      </div>
+      <div class="cajas__texto">
+        <h2 id="cajas-titulo">Para regalar o para ti, sale en su caja</h2>
+        <p>Elige el color y lo guardamos en tu pedido.</p>
+        <fieldset class="colores">
+          <legend>Color de la caja</legend>
+            <label class="color"><input type="radio" name="caja" value="cafe" checked><span class="color__muestra color__muestra--cafe"></span>Café</label>
+            <label class="color"><input type="radio" name="caja" value="durazno"><span class="color__muestra color__muestra--durazno"></span>Durazno</label>
+            <label class="color"><input type="radio" name="caja" value="coral"><span class="color__muestra color__muestra--coral"></span>Coral</label>
+            <label class="color"><input type="radio" name="caja" value="turquesa"><span class="color__muestra color__muestra--turquesa"></span>Turquesa</label>
+        </fieldset>
+      </div>
+    </section>
 
-    </div>
+    <section class="nombre" aria-labelledby="nombre-titulo">
+      <img src="img/logo-metal.jpg" alt="Logotipo de Yildiz en letras metálicas sobre una pared café" width="1314" height="876" loading="lazy">
+      <div class="nombre__texto">
+        <h2 id="nombre-titulo">Yildiz quiere decir estrella</h2>
+        <p>Es la palabra en turco para estrella. Por eso la estrella aparece en el logo, en el papel de nuestras cajas y en muchas de las joyas.</p>
+      </div>
+    </section>
+
+    <section id="tienda" class="tienda" aria-labelledby="tienda-titulo">
+      <div class="tienda__visita">
+        <h2 id="tienda-titulo">Ven a verlas en persona</h2>
+        <address>Av. Gral. Aquino esq.<br>Luque, Paraguay</address>
+        <dl class="datos">
+          <div><dt>Lunes a sábado</dt><dd>9:00 a 21:00</dd></div>
+          <div><dt>Domingo</dt><dd>10:00 a 21:00</dd></div>
+          <div><dt>Teléfono</dt><dd><a href="tel:+595987895853">0987 895 853</a></dd></div>
+        </dl>
+        <p class="abierto" data-abierto hidden></p>
+        <a href="https://maps.app.goo.gl/eZRe1ZW715ehYtXp8" class="boton boton--tinta" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <div id="preguntas" class="preguntas">
+        <h2>Preguntas</h2>
+        <details name="faq">
+          <summary>¿Cómo compro por la web?</summary>
+          <p>Agrega las joyas a tu pedido, elige el color de la caja y envíalo por WhatsApp. Te respondemos con el precio, la forma de pago y la entrega.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Puedo pagar en la web?</summary>
+          <p>Todavía no. No pagas nada al enviar el pedido: el pago se acuerda con la tienda.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Puedo elegir el color de la caja?</summary>
+          <p>Sí. Puedes elegir entre café, durazno, coral y turquesa, según lo que haya disponible.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Cómo cuido mis joyas?</summary>
+          <p>Guárdalas en su caja, lejos de la humedad. Quítatelas antes de usar perfume o crema y antes de entrar al mar o a la piscina. Para limpiarlas, usa un paño suave y seco.</p>
+        </details>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="mesa-pie">
-    <img src="img/isotipo-cafe.png" alt="" width="900" height="839" loading="lazy">
-    <p>© 2026 Yildiz</p>
+  <footer class="pie">
+    <img src="img/isotipo-crema.png" alt="" width="900" height="839" loading="lazy">
+    <p>© 2026 Yildiz, Luque</p>
+    <a href="https://wa.me/595987895853" target="_blank" rel="noopener">Escribir por WhatsApp</a>
   </footer>
+
+  <dialog class="pedido" aria-labelledby="pedido-titulo" data-caja="cafe">
+    <div class="pedido__tapa">
+      <img src="img/logotipo-crema.png" alt="" width="900" height="358">
+      <button type="button" class="cerrar" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="pedido__cuerpo">
+      <h2 id="pedido-titulo" tabindex="-1">Tu pedido</h2>
+      <div class="pedido__vacio">
+        <p>La caja está vacía. Agrega una joya de las bandejas y aparecerá aquí.</p>
+        <button type="button" class="boton boton--tinta" data-cerrar>Ver las joyas</button>
+      </div>
+      <div class="pedido__lleno" hidden>
+        <ul class="lineas" role="list"></ul>
+        <fieldset class="colores">
+          <legend>Color de la caja</legend>
+            <label class="color"><input type="radio" name="caja-pedido" value="cafe" checked><span class="color__muestra color__muestra--cafe"></span>Café</label>
+            <label class="color"><input type="radio" name="caja-pedido" value="durazno"><span class="color__muestra color__muestra--durazno"></span>Durazno</label>
+            <label class="color"><input type="radio" name="caja-pedido" value="coral"><span class="color__muestra color__muestra--coral"></span>Coral</label>
+            <label class="color"><input type="radio" name="caja-pedido" value="turquesa"><span class="color__muestra color__muestra--turquesa"></span>Turquesa</label>
+        </fieldset>
+        <label class="nota">Nota para la tienda (opcional)
+          <textarea rows="2" maxlength="300" placeholder="Talla del anillo, fecha del regalo…"></textarea>
+        </label>
+        <div class="total"><span>Total</span><strong data-total>A confirmar</strong></div>
+        <a class="boton enviar" target="_blank" rel="noopener" href="https://wa.me/595987895853">Enviar pedido por WhatsApp</a>
+        <p class="pedido__aviso">Aún no pagas nada. Te confirmamos precio, pago y entrega por WhatsApp.</p>
+      </div>
+    </div>
+  </dialog>
+  <p class="solo-lector" role="status" data-estado></p>
 
 </body>
 </html>
