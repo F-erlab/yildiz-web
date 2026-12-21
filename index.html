@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yildiz · Joyería para regalar</title>
-  <meta name="description" content="Joyas finas de plata 925 que llegan en su caja de regalo, con tarjeta escrita por ti.">
-  <meta name="theme-color" content="#886761">
+  <title>Yildiz · Joyería</title>
+  <meta name="description" content="Joyas para regalar o para ti. Cada pieza sale de la tienda en su caja Yildiz.">
+  <meta name="theme-color" content="#ECEAE6">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,234 +16,122 @@
 
   <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-  <header class="cabecera">
-    <p class="aviso">Envío gratis desde $50.000. La caja de regalo va incluida en todos los pedidos.</p>
-    <div class="cabecera__fila">
-      <a href="./" class="marca">
-        <img src="img/logotipo-cafe.png" alt="Yildiz, ir al inicio" width="900" height="358">
-      </a>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="corazon" viewBox="0 0 24 24"><path d="M12 20.3C6 15.8 3.5 12.9 3.5 9.6c0-2.6 2-4.6 4.4-4.6 1.7 0 3.2.9 4.1 2.4.9-1.5 2.4-2.4 4.1-2.4 2.4 0 4.4 2 4.4 4.6 0 3.3-2.5 6.2-8.5 10.7z"/></symbol>
+  </svg>
 
-      <input type="checkbox" id="menu" class="menu-toggle" aria-label="Menú">
-      <label for="menu" class="menu-boton"><span class="oculto">Menú</span><span aria-hidden="true"></span></label>
-
-      <nav class="nav" aria-label="Principal">
-        <a href="#joyas">Joyas</a>
-        <a href="#regalar">Cómo regalar</a>
-        <a href="#historia">Historia</a>
-        <a href="#ayuda">Ayuda</a>
-      </nav>
-
-      <a href="#" class="bolsa">Bolsa <span class="bolsa__num">0</span></a>
-    </div>
+  <header class="mesa-cabecera">
+    <a href="./" class="marca"><img src="img/logotipo-cafe.png" alt="Yildiz, inicio" width="900" height="358"></a>
+    <nav aria-label="Principal">
+      <a href="#joyas">Joyas</a>
+      <a href="#historia">Historia</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a href="#visita" class="boton boton--chico">Cómo llegar</a>
   </header>
 
   <main id="contenido">
+    <!-- Una sola caja, vista desde arriba. El color elegido tiñe paredes, tapa y papel. -->
+    <div class="caja">
 
-    <!-- HERO: el selector de caja tiñe el escenario con las combinaciones de la guía de marca -->
-    <section class="hero" aria-labelledby="hero-titulo">
-      <div class="hero__texto">
-        <h1 id="hero-titulo">Joyas finas que llegan listas para regalar</h1>
-        <p>Anillos, collares, aretes y pulseras de plata 925. Cada pieza viaja en su caja, con una tarjeta escrita por ti.</p>
+      <section class="apertura" aria-labelledby="titulo">
+        <div class="tapa" aria-hidden="true">
+          <img class="tapa__logo tapa__logo--crema" src="img/logotipo-crema.png" alt="" width="900" height="358">
+          <img class="tapa__logo tapa__logo--cafe" src="img/logotipo-cafe.png" alt="" width="900" height="358">
+          <img class="tapa__logo tapa__logo--turquesa" src="img/logotipo-turquesa.png" alt="" width="900" height="358">
+        </div>
 
-        <fieldset class="selector">
-          <legend>Elige el color de la caja</legend>
-          <div class="selector__opciones">
-            <label class="muestra" style="--m: var(--cafe)"><input type="radio" name="caja" id="c-cafe" checked><span>Café</span></label>
-            <label class="muestra" style="--m: var(--durazno)"><input type="radio" name="caja" id="c-durazno"><span>Durazno</span></label>
-            <label class="muestra" style="--m: var(--coral)"><input type="radio" name="caja" id="c-coral"><span>Coral</span></label>
-            <label class="muestra" style="--m: var(--verde)"><input type="radio" name="caja" id="c-verde"><span>Turquesa</span></label>
+        <div class="nota">
+          <h1 id="titulo">Para regalar o para ti, cada joya sale de la tienda en su caja</h1>
+          <p>Anillos, collares, aretes y pulseras. Ven a verlos en persona: eliges la pieza y el color de la caja, y te la llevas lista.</p>
+
+          <fieldset class="colores">
+            <legend>Prueba el color de la caja</legend>
+            <label class="color"><input type="radio" name="caja" id="c-cafe" checked><span class="color__muestra" style="--m: var(--cafe)"></span>Café</label>
+            <label class="color"><input type="radio" name="caja" id="c-durazno"><span class="color__muestra" style="--m: var(--durazno)"></span>Durazno</label>
+            <label class="color"><input type="radio" name="caja" id="c-coral"><span class="color__muestra" style="--m: var(--coral)"></span>Coral</label>
+            <label class="color"><input type="radio" name="caja" id="c-turquesa"><span class="color__muestra" style="--m: var(--verde)"></span>Turquesa</label>
+          </fieldset>
+
+          <div class="nota__acciones">
+            <a href="#visita" class="boton">Cómo llegar a la tienda</a>
+            <a href="#joyas" class="enlace">Ver las joyas</a>
           </div>
-        </fieldset>
-
-        <div class="hero__acciones">
-          <a href="#joyas" class="boton">Ver las joyas</a>
-          <a href="#regalar" class="enlace">Cómo armamos el regalo</a>
+          <p class="nota__firma">give &amp; <svg class="corazon" aria-label="love" role="img"><use href="#corazon"/></svg></p>
         </div>
-      </div>
+      </section>
 
-      <div class="escenario" aria-hidden="true">
-        <div class="escenario__logos">
-          <img class="logo-cafe-sobre" src="img/logotipo-crema.png" alt="" width="900" height="358">
-          <img class="logo-durazno-sobre" src="img/logotipo-cafe.png" alt="" width="900" height="358">
-          <img class="logo-verde-sobre" src="img/logotipo-turquesa.png" alt="" width="900" height="358">
+      <!-- El inserto de la caja: un compartimento con la forma de cada tipo de joya -->
+      <section id="joyas" class="inserto" aria-labelledby="joyas-titulo">
+        <div class="inserto__cabeza">
+          <h2 id="joyas-titulo">Lo que encuentras en la tienda</h2>
+          <p>Dibujos de referencia mientras llegan las fotos de cada pieza.</p>
         </div>
-        <div class="escenario__foto">
-          <img class="foto foto--cafe" src="img/caja-cafe.jpg" alt="" width="1188" height="845" fetchpriority="high">
-          <img class="foto foto--durazno" src="img/caja-beige.jpg" alt="" width="1188" height="845">
-          <img class="foto foto--coral" src="img/caja-coral.jpg" alt="" width="1188" height="845">
-          <img class="foto foto--verde" src="img/caja-turquesa.jpg" alt="" width="1188" height="845">
+
+        <ul class="compartimentos" role="list">
+          <li class="hueco hueco--collar">
+            <svg viewBox="0 0 200 110" class="pieza" aria-hidden="true"><path d="M14 8 Q100 118 186 8"/><path class="r" d="M100 70 C102 79 105 81 113 83 C105 85 102 87 100 96 C98 87 95 85 87 83 C95 81 98 79 100 70Z"/></svg>
+            <div class="rotulo"><h3>Collares</h3><p>Cadenas finas con dijes</p></div>
+          </li>
+          <li class="hueco hueco--anillos">
+            <div class="rollo" aria-hidden="true">
+              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="34" r="15"/><path class="r" d="M30 8 C31 14 33 15 38 16 C33 17 31 18 30 24 C29 18 27 17 22 16 C27 15 29 14 30 8Z"/></svg>
+              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="30" r="16"/><circle cx="30" cy="30" r="13"/></svg>
+              <svg viewBox="0 0 60 60" class="pieza"><circle cx="30" cy="34" r="15"/><circle class="r" cx="30" cy="17" r="3.5"/></svg>
+            </div>
+            <div class="rotulo"><h3>Anillos</h3><p>Lisos, con piedra o con estrella</p></div>
+          </li>
+          <li class="hueco hueco--aretes">
+            <svg viewBox="0 0 100 100" class="pieza" aria-hidden="true"><circle cx="32" cy="24" r="7"/><circle cx="68" cy="24" r="7"/><path d="M32 31 v16 M68 31 v16"/><path class="r" d="M32 49 C34 57 36 59 42 61 C36 63 34 65 32 73 C30 65 28 63 22 61 C28 59 30 57 32 49Z"/><path class="r" d="M68 49 C70 57 72 59 78 61 C72 63 70 65 68 73 C66 65 64 63 58 61 C64 59 66 57 68 49Z"/></svg>
+            <div class="rotulo"><h3>Aretes</h3><p>Colgantes y argollas</p></div>
+          </li>
+          <li class="hueco hueco--pulseras">
+            <svg viewBox="0 0 200 110" class="pieza" aria-hidden="true"><ellipse cx="100" cy="56" rx="78" ry="34"/><ellipse cx="100" cy="56" rx="70" ry="28"/><circle class="r" cx="46" cy="76" r="3.5"/><circle class="r" cx="100" cy="90" r="3.5"/><circle class="r" cx="154" cy="76" r="3.5"/></svg>
+            <div class="rotulo"><h3>Pulseras</h3><p>Eslabones, rígidas y ajustables</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="historia" class="historia" aria-labelledby="historia-titulo">
+        <figure class="postal">
+          <img src="img/logo-metal.jpg" alt="Logotipo de Yildiz en letras metálicas sobre una pared café" width="1314" height="876" loading="lazy">
+        </figure>
+        <div class="historia__texto">
+          <h2 id="historia-titulo">Yildiz quiere decir estrella</h2>
+          <p>Es la palabra en turco para estrella. Por eso la estrella aparece en el logo, en el papel de nuestras cajas y en muchas de las joyas.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- JOYAS -->
-    <section id="joyas" class="joyas" aria-labelledby="joyas-titulo">
-      <div class="joyas__cabeza">
-        <h2 id="joyas-titulo">Las más pedidas</h2>
-        <fieldset class="filtro">
-          <legend class="oculto">Filtrar por tipo de joya</legend>
-          <label><input type="radio" name="tipo" id="f-todas" checked><span>Todas</span></label>
-          <label><input type="radio" name="tipo" id="f-anillos"><span>Anillos</span></label>
-          <label><input type="radio" name="tipo" id="f-collares"><span>Collares</span></label>
-          <label><input type="radio" name="tipo" id="f-aretes"><span>Aretes</span></label>
-          <label><input type="radio" name="tipo" id="f-pulseras"><span>Pulseras</span></label>
-        </fieldset>
-      </div>
+      <section class="visita" aria-label="Visita y preguntas">
+        <div id="visita" class="tarjeta-local">
+          <img src="img/isotipo-cafe.png" alt="" width="900" height="839" class="tarjeta-local__iso" loading="lazy">
+          <h2>Visítanos en la tienda</h2>
+          <dl class="datos">
+            <div><dt>Dirección</dt><dd class="pendiente">Por confirmar</dd></div>
+            <div><dt>Horario</dt><dd class="pendiente">Por confirmar</dd></div>
+            <div><dt>Contacto</dt><dd class="pendiente">Por confirmar</dd></div>
+          </dl>
+        </div>
 
-      <ul class="lista" role="list">
-        <li class="joya" data-tipo="anillos">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><circle cx="60" cy="66" r="28"/><circle cx="60" cy="66" r="24"/><path class="r" d="M60 26 C62 34 65 36 72 38 C65 40 62 42 60 50 C58 42 55 40 48 38 C55 36 58 34 60 26Z"/></svg></div>
-          <h3>Anillo Estrella Polar</h3>
-          <p class="joya__material">Plata 925 con baño en oro 18k</p>
-          <p class="joya__precio">$34.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="collares">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><path d="M18 14 Q60 100 102 14"/><path class="r" d="M60 72 C62 80 65 82 73 84 C65 86 62 88 60 96 C58 88 55 86 47 84 C55 82 58 80 60 72Z"/></svg></div>
-          <h3>Collar Constelación</h3>
-          <p class="joya__material">Cadena fina de plata 925 con dije</p>
-          <p class="joya__precio">$42.500</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="aretes">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><circle cx="40" cy="40" r="10"/><circle cx="80" cy="40" r="10"/><path d="M40 50 v18 M80 50 v18"/><path class="r" d="M40 70 C42 78 44 80 50 82 C44 84 42 86 40 94 C38 86 36 84 30 82 C36 80 38 78 40 70Z"/><path class="r" d="M80 70 C82 78 84 80 90 82 C84 84 82 86 80 94 C78 86 76 84 70 82 C76 80 78 78 80 70Z"/></svg></div>
-          <h3>Aretes Lucero</h3>
-          <p class="joya__material">Colgantes con baño en oro 18k</p>
-          <p class="joya__precio">$29.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="pulseras">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="42" ry="26"/><circle class="r" cx="34" cy="74" r="3"/><circle class="r" cx="60" cy="86" r="3"/><circle class="r" cx="86" cy="74" r="3"/></svg></div>
-          <h3>Pulsera Vía Láctea</h3>
-          <p class="joya__material">Eslabones de plata 925, ajustable</p>
-          <p class="joya__precio"><del>$38.000</del> <ins>$31.900</ins></p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="anillos">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="30"/><circle cx="60" cy="62" r="27"/></svg></div>
-          <h3>Anillo Órbita</h3>
-          <p class="joya__material">Aro liso de plata 925</p>
-          <p class="joya__precio">$24.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="collares">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><path d="M18 14 Q60 92 102 14"/><circle cx="60" cy="70" r="7"/><path class="r" d="M57 66 a5 5 0 0 1 8 6 a6 6 0 1 0 -8 -6z"/></svg></div>
-          <h3>Collar Luna Nueva</h3>
-          <p class="joya__material">Dije de medialuna en plata 925</p>
-          <p class="joya__precio">$32.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="aretes">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><circle cx="38" cy="60" r="18"/><circle cx="82" cy="60" r="18"/><circle class="r" cx="38" cy="42" r="3"/><circle class="r" cx="82" cy="42" r="3"/></svg></div>
-          <h3>Argollas Halo</h3>
-          <p class="joya__material">Argollas pequeñas de plata 925</p>
-          <p class="joya__precio">$19.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-        <li class="joya" data-tipo="pulseras">
-          <div class="joya__dibujo"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="62" rx="40" ry="24"/><ellipse cx="60" cy="62" rx="34" ry="19"/><path class="r" d="M60 30 C62 40 66 43 74 45 C66 47 62 50 60 60 C58 50 54 47 46 45 C54 43 58 40 60 30Z"/></svg></div>
-          <h3>Esclava Destello</h3>
-          <p class="joya__material">Pulsera rígida con estrella</p>
-          <p class="joya__precio">$27.900</p>
-          <button type="button" class="joya__agregar">Agregar a la bolsa</button>
-        </li>
-      </ul>
-    </section>
+        <div id="preguntas" class="preguntas">
+          <h2>Preguntas</h2>
+          <details name="faq">
+            <summary>¿Puedo elegir el color de la caja?</summary>
+            <p>Sí. En la tienda eliges entre café, durazno, coral y turquesa, según lo que haya disponible.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cómo cuido mis joyas?</summary>
+            <p>Guárdalas en su caja, lejos de la humedad. Quítatelas antes de usar perfume o crema y antes de entrar al mar o a la piscina. Para limpiarlas, usa un paño suave y seco.</p>
+          </details>
+        </div>
+      </section>
 
-    <!-- CÓMO REGALAR: es un proceso, por eso va numerado -->
-    <section id="regalar" class="regalar" aria-labelledby="regalar-titulo">
-      <h2 id="regalar-titulo">Cómo armamos tu regalo</h2>
-      <ol class="pasos">
-        <li>
-          <h3>Eliges la joya</h3>
-          <p>Todas las piezas son de plata 925 y vienen con 6 meses de garantía.</p>
-        </li>
-        <li>
-          <h3>Eliges la caja</h3>
-          <p>Café, durazno, coral o turquesa. Por dentro va forrada con nuestro papel de estrellas.</p>
-        </li>
-        <li>
-          <h3>Escribes la tarjeta</h3>
-          <p>La imprimimos y la ponemos sobre la joya. El pedido llega sin precios a la vista.</p>
-        </li>
-      </ol>
-      <figure class="regalar__foto">
-        <img src="img/papeleria.jpg" alt="Tarjetas, papel carta y sobre con la marca Yildiz" width="1188" height="848" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- HISTORIA -->
-    <section id="historia" class="historia" aria-labelledby="historia-titulo">
-      <img class="historia__foto" src="img/logo-metal.jpg" alt="Logotipo de Yildiz en relieve metálico" width="1314" height="876" loading="lazy">
-      <div class="historia__texto">
-        <img src="img/isotipo-cafe.png" alt="" width="900" height="839" class="historia__iso" loading="lazy">
-        <h2 id="historia-titulo">Yildiz quiere decir estrella</h2>
-        <p>Es la palabra en turco para estrella, y la elegimos porque una joya pequeña puede iluminar un día entero. Diseñamos piezas simples, para usar todos los días y para regalar en los días importantes.</p>
-        <p>Cada joya se revisa y se empaca a mano antes de salir.</p>
-      </div>
-    </section>
-
-    <!-- AYUDA -->
-    <section id="ayuda" class="ayuda" aria-labelledby="ayuda-titulo">
-      <h2 id="ayuda-titulo">Preguntas frecuentes</h2>
-      <div class="ayuda__lista">
-        <details name="faq">
-          <summary>¿Cómo cuido mis joyas?</summary>
-          <p>Guárdalas en su caja, lejos de la humedad. Quítatelas antes de usar perfume o crema y antes de entrar al mar o a la piscina. Para limpiarlas, usa un paño suave y seco.</p>
-        </details>
-        <details name="faq">
-          <summary>¿Cuánto tarda el envío?</summary>
-          <p>Despachamos en 1 a 2 días hábiles. Antes de pagar ves el plazo de entrega para tu ciudad.</p>
-        </details>
-        <details name="faq">
-          <summary>¿Puedo cambiar una joya?</summary>
-          <p>Sí. Tienes 30 días desde que la recibes para cambiarla sin costo, si está sin uso y en su caja.</p>
-        </details>
-        <details name="faq">
-          <summary>¿Puedo enviar el regalo directo a otra persona?</summary>
-          <p>Sí. Escribe su dirección al pagar. La boleta te llega a ti por correo y el paquete va sin precios.</p>
-        </details>
-      </div>
-    </section>
-
+    </div>
   </main>
 
-  <footer class="pie">
-    <form class="boletin" action="#" onsubmit="return false;">
-      <label for="correo" class="boletin__titulo">Recibe las nuevas colecciones por correo</label>
-      <div class="boletin__fila">
-        <input type="email" id="correo" name="correo" placeholder="tu@correo.com" autocomplete="email" required>
-        <button type="submit" class="boton boton--claro">Suscribirme</button>
-      </div>
-      <p class="boletin__nota">Un correo al mes como máximo. Puedes darte de baja cuando quieras.</p>
-    </form>
-
-    <div class="pie__grid">
-      <div class="pie__marca">
-        <img src="img/logotipo-crema.png" alt="Yildiz" width="900" height="358" loading="lazy">
-        <p>give &amp; ♡</p>
-      </div>
-      <nav aria-label="Tienda">
-        <h2>Tienda</h2>
-        <a href="#joyas">Joyas</a>
-        <a href="#regalar">Cómo regalar</a>
-        <a href="#historia">Historia</a>
-      </nav>
-      <nav aria-label="Ayuda">
-        <h2>Ayuda</h2>
-        <a href="#ayuda">Envíos y cambios</a>
-        <a href="#ayuda">Cuidado de tus joyas</a>
-        <a href="mailto:hola@yildiz.com">hola@yildiz.com</a>
-      </nav>
-      <nav aria-label="Redes sociales">
-        <h2>Síguenos</h2>
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-        <a href="#">Facebook</a>
-      </nav>
-    </div>
-
-    <p class="pie__legal">© 2026 Yildiz</p>
+  <footer class="mesa-pie">
+    <img src="img/isotipo-cafe.png" alt="" width="900" height="839" loading="lazy">
+    <p>© 2026 Yildiz</p>
   </footer>
 
 </body>

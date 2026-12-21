@@ -1,22 +1,17 @@
 # Yildiz · Página web
 
-Sitio estático (HTML y CSS, sin JavaScript) de la joyería **Yildiz**, hecho según su guía de marca.
+Sitio estático (HTML y CSS, sin JavaScript) de la joyería **Yildiz**, publicado con GitHub Pages.
 
 Abre `index.html` en el navegador para verlo.
 
 - `index.html`: estructura y contenido
 - `styles.css`: estilos; los colores de la guía están como variables en `:root`
 - `img/`: logotipo, isotipo y fotografías
-
-## Idea del diseño
-
-Un solo elemento protagonista: en el inicio eliges el color de la caja de regalo
-(café, durazno, coral o turquesa) y el escenario cambia de fondo, de logo y de foto
-siguiendo las combinaciones de la guía de marca. El resto de la página es sobria.
+- `PRODUCT.md`: qué es Yildiz y qué debe lograr la web
+- `DESIGN.md`: el sistema de diseño ("La caja abierta")
 
 ## Pendiente antes de publicar
 
-- Reemplazar los textos, precios y respuestas de ejemplo por los reales.
-- Cambiar los dibujos de las joyas por fotografías.
-- Conectar la bolsa, los botones "Agregar a la bolsa" y el formulario de correo
-  a una plataforma de tienda y a un servicio de envío de correos.
+- Dirección, horario y contacto del local (hoy dicen "Por confirmar").
+- Fotos reales de las joyas para reemplazar los dibujos de los compartimentos.
+- Enlaces a redes sociales.
