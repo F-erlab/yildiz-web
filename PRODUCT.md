@@ -26,7 +26,8 @@ Purchase is in person at the physical store. The site has no cart or online chec
 
 - Static site: HTML and CSS only, hosted on GitHub Pages (repo F-erlab/yildiz-web).
 - No online sales, no cart.
-- Undecided / not provided yet: store address, opening hours, phone or contact channel, real prices, real piece names. Do not invent these; mark placeholders as examples.
+- Store (from its Google Maps listing): Av. Gral. Aquino esq., Luque, Paraguay; Mon–Sat 9:00–21:00, Sun 10:00–21:00; phone 0987 895 853.
+- Undecided / not provided yet: real prices, real piece names. Do not invent these; mark placeholders as examples.
 
 ## Brand Commitments
 

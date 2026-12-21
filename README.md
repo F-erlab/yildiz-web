@@ -12,6 +12,5 @@ Abre `index.html` en el navegador para verlo.
 
 ## Pendiente antes de publicar
 
-- Dirección, horario y contacto del local (hoy dicen "Por confirmar").
 - Fotos reales de las joyas para reemplazar los dibujos de los compartimentos.
 - Enlaces a redes sociales.

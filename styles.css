@@ -387,7 +387,9 @@ p { margin: 0; text-wrap: pretty; }
 .datos div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(109, 82, 77, .2); }
 .datos dt { font-weight: 500; }
 .datos dd { margin: 0; }
-.pendiente { font-style: italic; color: var(--cafe-oscuro); }
+.datos address { font-style: normal; }
+.datos a { color: var(--cafe-oscuro); font-weight: 500; text-underline-offset: 3px; }
+.tarjeta-local__mapa { margin-top: 24px; }
 
 .preguntas h2 { margin-bottom: 16px; }
 .preguntas details { border-top: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent); }
