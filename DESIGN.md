@@ -116,6 +116,7 @@ Papel casi recto (3px), muestras de caja 5px, bandejas 14px, botones en pastilla
 - **Pieza:** foto, etiqueta con nombre y precio, y botón "Agregar". Al pasar el ratón la joya se levanta 7px.
 - **Selector de caja:** muestras cuadradas en dos tonos, tapa y forro; el mismo valor en la sección Cajas y en el pedido.
 - **Pedido:** panel lateral en escritorio, hoja inferior en teléfono. La cabecera es la tapa de la caja elegida.
+- **Tallas:** ventana centrada en escritorio, hoja inferior en teléfono. Tallas en casillas de 48px, la elegida en tinta; guía para medir en casa plegada debajo y acción fija al pie.
 
 ## Motion
 

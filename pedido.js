@@ -16,17 +16,27 @@
   $$('.pieza').forEach((el) => {
     const { id, nombre } = el.dataset;
     const precio = Number(el.dataset.precio) || null;   // en guaraníes, sin puntos
-    joyas[id] ??= { nombre, precio, foto: $('.pieza__foto', el).getAttribute('src') };
+    joyas[id] ??= { nombre, precio, foto: $('.pieza__foto', el).getAttribute('src'), conTalla: 'talla' in el.dataset };
     if (joyas[id].precio) $('.precio', el).textContent = guaranies(joyas[id].precio);
   });
+
+  /* Una línea es "id" o, en los anillos, "id|talla". Talla = contorno en mm menos 40. */
+  const TALLA_MIN = 8, TALLA_MAX = 28, SIN_TALLA = 'ns';
+  const partir = (clave) => { const [id, talla] = clave.split('|'); return { ...joyas[id], id, talla }; };
+  const claveDe = (id, talla) => (joyas[id].conTalla ? `${id}|${talla}` : id);
+  const textoTalla = (t) => (t === SIN_TALLA ? 'Talla por confirmar' : `Talla ${t}`);
+  const tallaValida = (t) => t === SIN_TALLA || (/^\d+$/.test(t) && +t >= TALLA_MIN && +t <= TALLA_MAX);
 
   /* ---------- Estado ---------- */
   let pedido = { lineas: {}, caja: 'cafe', nota: '' };
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE));
     if (g && typeof g === 'object') {
-      for (const [id, n] of Object.entries(g.lineas ?? {})) {
-        if (joyas[id] && Number.isInteger(n) && n > 0) pedido.lineas[id] = Math.min(n, 99);
+      for (const [guardada, n] of Object.entries(g.lineas ?? {})) {
+        const [id, talla] = guardada.split('|');
+        if (!joyas[id] || !Number.isInteger(n) || n <= 0) continue;
+        const clave = claveDe(id, tallaValida(talla ?? '') ? talla : SIN_TALLA);
+        pedido.lineas[clave] = Math.min((pedido.lineas[clave] ?? 0) + n, 99);
       }
       if (NOMBRES_CAJA[g.caja]) pedido.caja = g.caja;
       if (typeof g.nota === 'string') pedido.nota = g.nota.slice(0, 300);
@@ -44,17 +54,26 @@
   };
   const decir = (t) => { $('[data-estado]').textContent = t; };
 
-  function crearLinea(id) {
+  function crearLinea(clave) {
     const li = document.createElement('li');
-    li.dataset.id = id;
+    li.dataset.clave = clave;
     li.innerHTML = `<img alt="" width="72" height="72"><div><h3></h3><p></p></div>
       <div class="cantidad"><button type="button" data-paso="-1">−</button><output></output><button type="button" data-paso="1">+</button></div>`;
-    const j = joyas[id];
+    const j = partir(clave);
+    const nombre = j.conTalla ? `${j.nombre}, ${textoTalla(j.talla).toLowerCase()}` : j.nombre;
     $('img', li).src = j.foto;
     $('h3', li).textContent = j.nombre;
     $('p', li).textContent = j.precio ? guaranies(j.precio) : 'Precio a confirmar';
-    $('[data-paso="1"]', li).setAttribute('aria-label', `Agregar otra unidad: ${j.nombre}`);
-    $('[data-paso="-1"]', li).setAttribute('aria-label', `Quitar una unidad: ${j.nombre}`);
+    if (j.conTalla) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cambiar-talla';
+      b.textContent = textoTalla(j.talla);
+      b.setAttribute('aria-label', `${nombre}. Cambiar talla`);
+      $('h3', li).after(b);
+    }
+    $('[data-paso="1"]', li).setAttribute('aria-label', `Agregar otra unidad: ${nombre}`);
+    $('[data-paso="-1"]', li).setAttribute('aria-label', `Quitar una unidad: ${nombre}`);
     return li;
   }
 
@@ -65,25 +84,29 @@
     contador.classList.toggle('contador--lleno', piezas > 0);
     $('.abrir-pedido').setAttribute('aria-label', `Tu pedido, ${piezas} ${piezas === 1 ? 'pieza' : 'piezas'}`);
 
-    $$('li', lista).forEach((li) => { if (!pedido.lineas[li.dataset.id]) li.remove(); });
+    $$('li', lista).forEach((li) => { if (!pedido.lineas[li.dataset.clave]) li.remove(); });
     ids.forEach((id) => {
-      const li = $(`li[data-id="${id}"]`, lista) ?? lista.appendChild(crearLinea(id));
+      const li = $(`li[data-clave="${id}"]`, lista) ?? lista.appendChild(crearLinea(id));
       $('output', li).textContent = pedido.lineas[id];
     });
 
     $('.pedido__vacio').hidden = piezas > 0;
     $('.pedido__lleno').hidden = piezas === 0;
 
-    const todosConPrecio = ids.every((id) => joyas[id].precio);
-    const total = todosConPrecio ? guaranies(ids.reduce((s, id) => s + joyas[id].precio * pedido.lineas[id], 0)) : null;
+    const todosConPrecio = ids.every((id) => partir(id).precio);
+    const total = todosConPrecio ? guaranies(ids.reduce((s, id) => s + partir(id).precio * pedido.lineas[id], 0)) : null;
     $('[data-total]').textContent = total ?? 'A confirmar';
 
     dialogo.dataset.caja = pedido.caja;
-    $$('input[type=radio]').forEach((r) => { r.checked = r.value === pedido.caja; });
+    $$('.color input').forEach((r) => { r.checked = r.value === pedido.caja; });
     $$('.cajas__fotos img').forEach((f) => f.classList.toggle('visible', f.dataset.caja === pedido.caja));
 
     const texto = ['Hola Yildiz, quiero hacer este pedido:', '',
-      ...ids.map((id) => `• ${pedido.lineas[id]} × ${joyas[id].nombre}`), '',
+      ...ids.map((clave) => {
+        const j = partir(clave);
+        const talla = !j.conTalla ? '' : j.talla === SIN_TALLA ? ' (talla por confirmar)' : ` (talla ${j.talla}, contorno ${+j.talla + 40} mm)`;
+        return `• ${pedido.lineas[clave]} × ${j.nombre}${talla}`;
+      }), '',
       `Color de la caja: ${NOMBRES_CAJA[pedido.caja]}`,
       ...(pedido.nota.trim() ? [`Nota: ${pedido.nota.trim()}`] : []),
       ...(total ? [`Total: ${total}`] : [])].join('\n');
@@ -115,46 +138,151 @@
   }
   const latir = () => contador.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 260, easing: EASE_OUT });
 
-  document.addEventListener('click', (e) => {
-    const boton = e.target.closest('.agregar');
-    if (!boton) return;
-    const pieza = boton.closest('.pieza');
-    const { id } = pieza.dataset;
-    pedido.lineas[id] = Math.min((pedido.lineas[id] ?? 0) + 1, 99);
+  function agregar(boton, clave, conVuelo) {
+    const j = partir(clave);
+    pedido.lineas[clave] = Math.min((pedido.lineas[clave] ?? 0) + 1, 99);
     pintar();
-    decir(`${joyas[id].nombre} agregado al pedido`);
+    decir(`${j.nombre}${j.conTalla ? `, ${textoTalla(j.talla).toLowerCase()},` : ''} agregado al pedido`);
 
     // Con teclado (detail 0) o movimiento reducido no hay vuelo
-    if (e.detail !== 0 && !menosMovimiento.matches) volar($('.pieza__foto', pieza));
+    if (conVuelo && !menosMovimiento.matches) volar($('.pieza__foto', boton.closest('.pieza')));
 
     const texto = $('.agregar__texto', boton);
     clearTimeout(boton._t);
     boton.classList.add('agregar--listo');
     texto.textContent = 'Agregado';
     boton._t = setTimeout(() => { boton.classList.remove('agregar--listo'); texto.textContent = 'Agregar'; }, 1400);
+  }
+
+  document.addEventListener('click', (e) => {
+    const boton = e.target.closest('.agregar');
+    if (!boton) return;
+    const { id } = boton.closest('.pieza').dataset;
+    if (joyas[id].conTalla) abrirTallas({ id, conTalla: 'Agregar con talla', sinTalla: 'Agregar sin talla', alConfirmar: (talla, vuelo) => agregar(boton, claveDe(id, talla), vuelo) });
+    else agregar(boton, id, e.detail !== 0);
   });
+
+  /* ---------- Tallas de anillo ---------- */
+  const tallas = $('.tallas');
+  const guia = $('.guia');
+  const confirmar = $('[data-confirmar]');
+  const resultado = $('#guia-resultado');
+  const medidas = $$('[data-medida]');
+  let tarea = null;       // { id, conTalla, sinTalla, alConfirmar }; null = solo consultar la guía
+  let ultimaTalla = null; // se recuerda durante la visita para el siguiente anillo
+
+  const tallaElegida = () => $('input[name=talla]:checked')?.value ?? null;
+
+  function pintarTallas() {
+    const t = tallaElegida();
+    confirmar.disabled = Boolean(tarea) && !t;
+    if (!tarea) confirmar.textContent = 'Listo';
+    else if (!t) confirmar.textContent = 'Elige una talla';
+    else confirmar.textContent = t === SIN_TALLA ? tarea.sinTalla : `${tarea.conTalla} ${t}`;
+  }
+
+  function abrirTallas(nueva, actual = ultimaTalla) {
+    tarea = nueva;
+    $('[data-anillo]').textContent = tarea ? joyas[tarea.id].nombre : 'La talla es el contorno del dedo en milímetros menos 40.';
+    $('#tallas-titulo').textContent = tarea ? 'Elige la talla' : 'Cómo saber tu talla';
+    $$('input[name=talla]').forEach((r) => { r.checked = r.value === actual; });
+    $('.talla--duda').hidden = !tarea;
+    medidas.forEach((m) => { m.value = ''; });
+    resultado.textContent = '';
+    guia.open = !tarea;
+    pintarTallas();
+    tallas.showModal();
+    $('.tallas__cuerpo').scrollTop = 0;
+    $('#tallas-titulo').focus({ preventScroll: true });
+  }
+
+  function medir(campo) {
+    medidas.forEach((m) => { if (m !== campo) m.value = ''; });
+    let mm = parseFloat(campo.value.replace(',', '.'));
+    const esContorno = campo.dataset.medida === 'contorno';
+    $$('input[name=talla]').forEach((r) => { r.checked = false; });
+    resultado.textContent = '';
+    const cifras = campo.value.replace(/\D/g, '').length;
+    if (mm > 0 && cifras > 1) {              // con una sola cifra todavía está escribiendo
+      if (mm < 10) mm *= 10;                    // escrito en centímetros
+      // Con papel se redondea hacia arriba: mejor holgado que apretado
+      const contorno = esContorno ? Math.ceil(mm - .25) : Math.round(mm * Math.PI);
+      const t = contorno - 40;
+      const radio = $(`input[name=talla][value="${t}"]`);
+      if (radio) {
+        radio.checked = true;
+        ultimaTalla = String(t);
+        resultado.textContent = `Tu talla es la ${t}`;
+      } else {
+        resultado.textContent = `Revisa la medida: ${esContorno ? 'suele estar entre 48 y 68 mm' : 'suele estar entre 15 y 22 mm'}.`;
+      }
+    }
+    pintarTallas();
+  }
+
+  medidas.forEach((m) => m.addEventListener('input', () => medir(m)));
+  $('.tallas__lista').addEventListener('change', () => {
+    const t = tallaElegida();
+    if (t !== SIN_TALLA) ultimaTalla = t;
+    resultado.textContent = '';
+    pintarTallas();
+  });
+  $('.tallas__forma').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = tallaElegida();
+    if (tarea && !t) return;
+    const hecha = tarea;
+    const conPuntero = confirmar._puntero === true;
+    tallas.close();
+    hecha?.alConfirmar(t, conPuntero);
+  });
+  confirmar.addEventListener('click', (e) => { confirmar._puntero = e.detail !== 0; });
+  $('.cerrar', tallas).addEventListener('click', () => tallas.close());
+  tallas.addEventListener('click', (e) => { if (e.target === tallas) tallas.close(); });
+  $('.abrir-guia').addEventListener('click', () => abrirTallas(null));
 
   /* ---------- Panel del pedido ---------- */
   const abrir = () => { dialogo.style.transform = ''; dialogo.showModal(); $('#pedido-titulo').focus({ preventScroll: true }); };
   const cerrar = () => dialogo.close();
   $('.abrir-pedido').addEventListener('click', abrir);
-  $('.cerrar').addEventListener('click', cerrar);
+  $('.cerrar', dialogo).addEventListener('click', cerrar);
   $('[data-cerrar]').addEventListener('click', () => { cerrar(); $('#joyas').scrollIntoView(); });
   dialogo.addEventListener('click', (e) => { if (e.target === dialogo) cerrar(); });
 
   lista.addEventListener('click', (e) => {
+    const cambio = e.target.closest('.cambiar-talla');
+    if (cambio) {
+      const vieja = cambio.closest('li').dataset.clave;
+      const { id, talla } = partir(vieja);
+      abrirTallas({ id, conTalla: 'Cambiar a talla', sinTalla: 'Dejar sin talla', alConfirmar: (nueva) => {
+        const clave = claveDe(id, nueva);
+        if (clave !== vieja) {
+          // Conserva el lugar de la línea; si esa talla ya estaba, se suman
+          pedido.lineas = Object.entries(pedido.lineas).reduce((o, [c, v]) => {
+            const k = c === vieja ? clave : c;
+            o[k] = Math.min((o[k] ?? 0) + v, 99);
+            return o;
+          }, {});
+          $(`li[data-clave="${vieja}"]`, lista).replaceWith($(`li[data-clave="${clave}"]`, lista) ?? crearLinea(clave));
+          pintar();
+          decir(`${joyas[id].nombre}: ${textoTalla(nueva).toLowerCase()}`);
+        }
+        $(`li[data-clave="${clave}"] .cambiar-talla`, lista)?.focus({ preventScroll: true });
+      } }, talla);
+      return;
+    }
     const b = e.target.closest('[data-paso]');
     if (!b) return;
     const li = b.closest('li');
-    const { id } = li.dataset;
+    const id = li.dataset.clave;
     const n = Math.min((pedido.lineas[id] ?? 0) + Number(b.dataset.paso), 99);
     if (n > 0) pedido.lineas[id] = n; else delete pedido.lineas[id];
     pintar();
-    if (n <= 0) { decir(`${joyas[id].nombre} quitado del pedido`); $('#pedido-titulo').focus({ preventScroll: true }); }
+    if (n <= 0) { decir(`${partir(id).nombre} quitado del pedido`); $('#pedido-titulo').focus({ preventScroll: true }); }
   });
 
   document.addEventListener('change', (e) => {
-    if (e.target.matches('input[type=radio]')) { pedido.caja = e.target.value; pintar(); }
+    if (e.target.matches('.color input')) { pedido.caja = e.target.value; pintar(); }
   });
   nota.addEventListener('input', () => { pedido.nota = nota.value; pintar(); });
 

@@ -39,7 +39,7 @@
             </div>
             <button type="button" class="agregar" aria-label="Agregar Collar con dije de estrella al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-          <li class="pieza bandeja pieza--anillo" data-id="anillo-piedra" data-nombre="Anillo con piedra" data-precio="">
+          <li class="pieza bandeja pieza--anillo" data-id="anillo-piedra" data-talla data-nombre="Anillo con piedra" data-precio="">
             <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900">
             <div class="etiqueta">
               <h2>Anillo con piedra</h2>
@@ -101,9 +101,12 @@
           </ul>
         </section>
         <section class="bandeja bandeja--tres" aria-labelledby="t-anillos">
-          <h3 id="t-anillos">Anillos</h3>
+          <div class="bandeja__cabeza">
+            <h3 id="t-anillos">Anillos</h3>
+            <button type="button" class="abrir-guia" aria-haspopup="dialog">Cómo saber tu talla</button>
+          </div>
           <ul class="huecos" role="list">
-          <li class="pieza" data-id="anillo-liso" data-nombre="Anillo liso" data-precio="">
+          <li class="pieza" data-id="anillo-liso" data-talla data-nombre="Anillo liso" data-precio="">
             <img class="pieza__foto" src="img/ejemplo/anillo-liso.webp" alt="" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo liso</h4>
@@ -111,7 +114,7 @@
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo liso al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-          <li class="pieza" data-id="anillo-piedra" data-nombre="Anillo con piedra" data-precio="">
+          <li class="pieza" data-id="anillo-piedra" data-talla data-nombre="Anillo con piedra" data-precio="">
             <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo con piedra</h4>
@@ -119,7 +122,7 @@
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo con piedra al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
-          <li class="pieza" data-id="anillo-estrella" data-nombre="Anillo con estrella" data-precio="">
+          <li class="pieza" data-id="anillo-estrella" data-talla data-nombre="Anillo con estrella" data-precio="">
             <img class="pieza__foto" src="img/ejemplo/anillo-estrella.webp" alt="" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo con estrella</h4>
@@ -272,13 +275,80 @@
             <label class="color"><input type="radio" name="caja-pedido" value="turquesa"><span class="color__muestra color__muestra--turquesa"></span>Turquesa</label>
         </fieldset>
         <label class="nota">Nota para la tienda (opcional)
-          <textarea rows="2" maxlength="300" placeholder="Talla del anillo, fecha del regalo…"></textarea>
+          <textarea rows="2" maxlength="300" placeholder="Fecha del regalo, alguna duda…"></textarea>
         </label>
         <div class="total"><span>Total</span><strong data-total>A confirmar</strong></div>
         <a class="boton enviar" target="_blank" rel="noopener" href="https://wa.me/595987895853">Enviar pedido por WhatsApp</a>
         <p class="pedido__aviso">Aún no pagas nada. Te confirmamos precio, pago y entrega por WhatsApp.</p>
       </div>
     </div>
+  </dialog>
+  <dialog class="tallas" aria-labelledby="tallas-titulo">
+    <form method="dialog" class="tallas__forma">
+      <div class="tallas__cabeza">
+        <div>
+          <h2 id="tallas-titulo" tabindex="-1">Elige la talla</h2>
+          <p data-anillo></p>
+        </div>
+        <button type="button" class="cerrar" aria-label="Cerrar tallas"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="tallas__cuerpo">
+        <fieldset class="tallas__lista">
+          <legend class="solo-lector">Talla del anillo</legend>
+            <label class="talla"><input type="radio" name="talla" value="8"><span>8</span></label>
+            <label class="talla"><input type="radio" name="talla" value="9"><span>9</span></label>
+            <label class="talla"><input type="radio" name="talla" value="10"><span>10</span></label>
+            <label class="talla"><input type="radio" name="talla" value="11"><span>11</span></label>
+            <label class="talla"><input type="radio" name="talla" value="12"><span>12</span></label>
+            <label class="talla"><input type="radio" name="talla" value="13"><span>13</span></label>
+            <label class="talla"><input type="radio" name="talla" value="14"><span>14</span></label>
+            <label class="talla"><input type="radio" name="talla" value="15"><span>15</span></label>
+            <label class="talla"><input type="radio" name="talla" value="16"><span>16</span></label>
+            <label class="talla"><input type="radio" name="talla" value="17"><span>17</span></label>
+            <label class="talla"><input type="radio" name="talla" value="18"><span>18</span></label>
+            <label class="talla"><input type="radio" name="talla" value="19"><span>19</span></label>
+            <label class="talla"><input type="radio" name="talla" value="20"><span>20</span></label>
+            <label class="talla"><input type="radio" name="talla" value="21"><span>21</span></label>
+            <label class="talla"><input type="radio" name="talla" value="22"><span>22</span></label>
+            <label class="talla"><input type="radio" name="talla" value="23"><span>23</span></label>
+            <label class="talla"><input type="radio" name="talla" value="24"><span>24</span></label>
+            <label class="talla"><input type="radio" name="talla" value="25"><span>25</span></label>
+            <label class="talla"><input type="radio" name="talla" value="26"><span>26</span></label>
+            <label class="talla"><input type="radio" name="talla" value="27"><span>27</span></label>
+            <label class="talla"><input type="radio" name="talla" value="28"><span>28</span></label>
+          <label class="talla talla--duda"><input type="radio" name="talla" value="ns"><span>No la sé, la vemos con la tienda</span></label>
+        </fieldset>
+
+        <details class="guia">
+          <summary>Medir en casa</summary>
+          <div class="guia__metodo">
+            <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M120 28H44a20 20 0 0 0 0 40h76"/><path d="M40 38h-8a10 10 0 0 0 0 20h8"/><path class="guia__marca" d="M74 24c7 14 7 34 0 48M88 24c7 14 7 34 0 48M74 24h14M74 72h14"/><path class="guia__marca" d="M81 72v16"/></svg>
+            <div>
+              <h3>Con una tira de papel</h3>
+              <p>Rodea la base del dedo sin apretar, marca donde se juntan los extremos y mide hasta la marca con una regla.</p>
+              <label>Largo en milímetros
+                <input type="text" inputmode="decimal" autocomplete="off" data-medida="contorno" placeholder="54" aria-describedby="guia-resultado">
+              </label>
+            </div>
+          </div>
+          <div class="guia__metodo">
+            <svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="60" cy="48" r="40"/><circle cx="60" cy="48" r="32"/><path class="guia__marca" d="M30 48h60M37 41l-7 7 7 7M83 41l7 7-7 7"/></svg>
+            <div>
+              <h3>Con un anillo que te queda bien</h3>
+              <p>Mide el hueco por dentro, de borde a borde, pasando por el centro.</p>
+              <label>Ancho del hueco en milímetros
+                <input type="text" inputmode="decimal" autocomplete="off" data-medida="diametro" placeholder="17,2" aria-describedby="guia-resultado">
+              </label>
+            </div>
+          </div>
+          <p class="guia__consejo">Mide al final del día, con las manos tibias, y comprueba que la tira pase por el nudillo. La medida en casa es aproximada: la tienda confirma la talla antes de preparar el anillo.</p>
+        </details>
+      </div>
+      <div class="tallas__pie">
+        <p id="guia-resultado" role="status"></p>
+        <button type="submit" class="boton" data-confirmar>Elige una talla</button>
+      </div>
+    </form>
   </dialog>
   <p class="solo-lector" role="status" data-estado></p>
 

@@ -18,6 +18,7 @@ Cada joya es un `<li class="pieza">`. Las cuatro de la portada también aparecen
 
 - `data-nombre` y el título visible: el nombre
 - `data-precio`: precio en guaraníes, sin puntos (`data-precio="150000"`). Vacío muestra "Precio a confirmar"
+- `data-talla`: solo en anillos; hace que se pida la talla al agregarlos. Las tallas van de 8 a 28 (contorno en mm menos 40); para cambiar el rango, edita `TALLA_MIN` y `TALLA_MAX` en `pedido.js` y las opciones en `index.html`
 - `src`: la foto; cuadrada y con fondo transparente (PNG o WebP) para que se apoye en el terciopelo
 
 ## Pendiente
