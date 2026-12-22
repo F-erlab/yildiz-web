@@ -24,7 +24,7 @@ The visitor builds an order on the site and sends it by WhatsApp to 0987 895 853
 
 ## Capabilities and Constraints
 
-- Static site: HTML, CSS and a small vanilla script (`pedido.js`), hosted on GitHub Pages (repo F-erlab/yildiz-web).
+- Static site: HTML, CSS and small vanilla scripts (`pedido.js`, `consentimiento.js`), hosted on GitHub Pages (repo F-erlab/yildiz-web).
 - Cart with WhatsApp order; no online payment yet.
 - Store (from its Google Maps listing): Av. Gral. Aquino esq., Luque, Paraguay; Mon–Sat 9:00–21:00, Sun 10:00–21:00; phone 0987 895 853.
 - Undecided / not provided yet: real prices, real piece names, delivery terms, payment gateway. Do not invent these; mark placeholders as examples.

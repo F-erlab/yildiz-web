@@ -12,13 +12,28 @@
   const guaranies = (n) => '₲ ' + n.toLocaleString('es-PY');
 
   /* ---------- Catálogo: se lee del HTML ---------- */
-  const joyas = {};
+  // Sin prototipo: un id como "constructor" en un pedido manipulado no existe aquí
+  const joyas = Object.create(null);
+  const leerPrecio = (texto) => {
+    const t = (texto ?? '').trim();
+    if (!t) return null;
+    if (/^(\d+|\d{1,3}(\.\d{3})+)$/.test(t)) return Number(t.replaceAll('.', '')) || null;
+    console.warn(`Precio no válido, se muestra "a confirmar": ${t}`);
+    return null;
+  };
   $$('.pieza').forEach((el) => {
     const { id, nombre } = el.dataset;
-    const precio = Number(el.dataset.precio) || null;   // en guaraníes, sin puntos
+    const precio = leerPrecio(el.dataset.precio);   // en guaraníes
     joyas[id] ??= { nombre, precio, foto: $('.pieza__foto', el).getAttribute('src'), conTalla: 'talla' in el.dataset };
-    if (joyas[id].precio) $('.precio', el).textContent = guaranies(joyas[id].precio);
   });
+  // Mientras ninguna joya tenga precio, se avisa una sola vez en el encabezado del catálogo
+  const hayPrecios = Object.values(joyas).some((j) => j.precio);
+  const ponerPrecio = (p, precio) => {
+    p.hidden = !hayPrecios;
+    p.textContent = precio ? guaranies(precio) : 'Precio a confirmar';
+  };
+  $$('.pieza').forEach((el) => ponerPrecio($('.precio', el), joyas[el.dataset.id].precio));
+  $('[data-aviso-precio]').hidden = Object.values(joyas).every((j) => j.precio);
 
   /* Una línea es "id" o, en los anillos, "id|talla". Talla = contorno en mm menos 40. */
   const TALLA_MIN = 8, TALLA_MAX = 28, SIN_TALLA = 'ns';
@@ -27,6 +42,10 @@
   const textoTalla = (t) => (t === SIN_TALLA ? 'Talla por confirmar' : `Talla ${t}`);
   const tallaValida = (t) => t === SIN_TALLA || (/^\d+$/.test(t) && +t >= TALLA_MIN && +t <= TALLA_MAX);
 
+  /* Toda cantidad pasa por aquí: entero entre 0 y CANTIDAD_MAX. 0 = fuera del pedido. */
+  const CANTIDAD_MAX = 99, NOTA_MAX = 300;
+  const cantidad = (n) => (Number.isInteger(n) ? Math.min(Math.max(n, 0), CANTIDAD_MAX) : 0);
+
   /* ---------- Estado ---------- */
   let pedido = { lineas: {}, caja: 'cafe', nota: '' };
   try {
@@ -34,12 +53,12 @@
     if (g && typeof g === 'object') {
       for (const [guardada, n] of Object.entries(g.lineas ?? {})) {
         const [id, talla] = guardada.split('|');
-        if (!joyas[id] || !Number.isInteger(n) || n <= 0) continue;
+        if (!joyas[id] || !cantidad(n)) continue;
         const clave = claveDe(id, tallaValida(talla ?? '') ? talla : SIN_TALLA);
-        pedido.lineas[clave] = Math.min((pedido.lineas[clave] ?? 0) + n, 99);
+        pedido.lineas[clave] = cantidad((pedido.lineas[clave] ?? 0) + n);
       }
-      if (NOMBRES_CAJA[g.caja]) pedido.caja = g.caja;
-      if (typeof g.nota === 'string') pedido.nota = g.nota.slice(0, 300);
+      if (Object.hasOwn(NOMBRES_CAJA, g.caja)) pedido.caja = g.caja;
+      if (typeof g.nota === 'string') pedido.nota = g.nota.slice(0, NOTA_MAX);
     }
   } catch { /* pedido nuevo */ }
 
@@ -63,7 +82,7 @@
     const nombre = j.conTalla ? `${j.nombre}, ${textoTalla(j.talla).toLowerCase()}` : j.nombre;
     $('img', li).src = j.foto;
     $('h3', li).textContent = j.nombre;
-    $('p', li).textContent = j.precio ? guaranies(j.precio) : 'Precio a confirmar';
+    ponerPrecio($('p', li), j.precio);
     if (j.conTalla) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -108,8 +127,9 @@
         return `• ${pedido.lineas[clave]} × ${j.nombre}${talla}`;
       }), '',
       `Color de la caja: ${NOMBRES_CAJA[pedido.caja]}`,
-      ...(pedido.nota.trim() ? [`Nota: ${pedido.nota.trim()}`] : []),
-      ...(total ? [`Total: ${total}`] : [])].join('\n');
+      ...(pedido.nota.trim() ? [`Nota: ${pedido.nota.trim().replace(/\s+/g, ' ')}`] : []),
+      // El cliente puede editar este mensaje: el total que vale es el que confirma la tienda
+      ...(total ? [`Total según la web, a confirmar por la tienda: ${total}`] : [])].join('\n');
     $('.enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
     guardar();
   }
@@ -122,6 +142,7 @@
     const copia = foto.cloneNode();
     capa.className = 'vuelo';
     copia.removeAttribute('loading');
+    copia.alt = '';
     Object.assign(capa.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
     capa.append(copia);
     document.body.append(capa);
@@ -140,7 +161,7 @@
 
   function agregar(boton, clave, conVuelo) {
     const j = partir(clave);
-    pedido.lineas[clave] = Math.min((pedido.lineas[clave] ?? 0) + 1, 99);
+    pedido.lineas[clave] = cantidad((pedido.lineas[clave] ?? 0) + 1);
     pintar();
     decir(`${j.nombre}${j.conTalla ? `, ${textoTalla(j.talla).toLowerCase()},` : ''} agregado al pedido`);
 
@@ -187,7 +208,7 @@
     $('#tallas-titulo').textContent = tarea ? 'Elige la talla' : 'Cómo saber tu talla';
     $$('input[name=talla]').forEach((r) => { r.checked = r.value === actual; });
     $('.talla--duda').hidden = !tarea;
-    medidas.forEach((m) => { m.value = ''; });
+    medidas.forEach((m) => { m.value = ''; avisar(m); });
     resultado.textContent = '';
     guia.open = !tarea;
     pintarTallas();
@@ -196,8 +217,16 @@
     $('#tallas-titulo').focus({ preventScroll: true });
   }
 
-  function medir(campo) {
-    medidas.forEach((m) => { if (m !== campo) m.value = ''; });
+  const avisar = (campo, texto = '') => {
+    const p = $(`#error-${campo.dataset.medida}`);
+    p.textContent = texto;
+    p.hidden = !texto;
+    campo.setAttribute('aria-invalid', String(Boolean(texto)));
+  };
+
+  // terminado: ya salió del campo, así que una sola cifra también se revisa
+  function medir(campo, terminado = false) {
+    medidas.forEach((m) => { if (m !== campo) m.value = ''; avisar(m); });
     let mm = parseFloat(campo.value.replace(',', '.'));
     const esContorno = campo.dataset.medida === 'contorno';
     $$('input[name=talla]').forEach((r) => { r.checked = false; });
@@ -214,17 +243,23 @@
         ultimaTalla = String(t);
         resultado.textContent = `Tu talla es la ${t}`;
       } else {
-        resultado.textContent = `Revisa la medida: ${esContorno ? 'suele estar entre 48 y 68 mm' : 'suele estar entre 15 y 22 mm'}.`;
+        avisar(campo, `Revisa la medida: ${esContorno ? 'suele estar entre 48 y 68 mm' : 'suele estar entre 15 y 22 mm'}.`);
       }
+    } else if (campo.value.trim() && (terminado || !cifras || mm <= 0)) {
+      avisar(campo, `Escribe solo el número en milímetros, por ejemplo ${campo.placeholder}.`);
     }
     pintarTallas();
   }
 
-  medidas.forEach((m) => m.addEventListener('input', () => medir(m)));
+  medidas.forEach((m) => {
+    m.addEventListener('input', () => medir(m));
+    m.addEventListener('change', () => medir(m, true));
+  });
   $('.tallas__lista').addEventListener('change', () => {
     const t = tallaElegida();
     if (t !== SIN_TALLA) ultimaTalla = t;
     resultado.textContent = '';
+    medidas.forEach((m) => avisar(m));
     pintarTallas();
   });
   $('.tallas__forma').addEventListener('submit', (e) => {
@@ -260,7 +295,7 @@
           // Conserva el lugar de la línea; si esa talla ya estaba, se suman
           pedido.lineas = Object.entries(pedido.lineas).reduce((o, [c, v]) => {
             const k = c === vieja ? clave : c;
-            o[k] = Math.min((o[k] ?? 0) + v, 99);
+            o[k] = cantidad((o[k] ?? 0) + v);
             return o;
           }, {});
           $(`li[data-clave="${vieja}"]`, lista).replaceWith($(`li[data-clave="${clave}"]`, lista) ?? crearLinea(clave));
@@ -275,16 +310,20 @@
     if (!b) return;
     const li = b.closest('li');
     const id = li.dataset.clave;
-    const n = Math.min((pedido.lineas[id] ?? 0) + Number(b.dataset.paso), 99);
+    const n = cantidad((pedido.lineas[id] ?? 0) + Number(b.dataset.paso));
     if (n > 0) pedido.lineas[id] = n; else delete pedido.lineas[id];
     pintar();
     if (n <= 0) { decir(`${partir(id).nombre} quitado del pedido`); $('#pedido-titulo').focus({ preventScroll: true }); }
   });
 
   document.addEventListener('change', (e) => {
-    if (e.target.matches('.color input')) { pedido.caja = e.target.value; pintar(); }
+    if (e.target.matches('.color input') && Object.hasOwn(NOMBRES_CAJA, e.target.value)) { pedido.caja = e.target.value; pintar(); }
   });
-  nota.addEventListener('input', () => { pedido.nota = nota.value; pintar(); });
+  nota.addEventListener('input', () => {
+    pedido.nota = nota.value.slice(0, NOTA_MAX);
+    $('#nota-limite').hidden = pedido.nota.length < NOTA_MAX;
+    pintar();
+  });
 
   /* En el teléfono el panel es una hoja: se cierra arrastrando la tapa hacia abajo */
   const tapa = $('.pedido__tapa');

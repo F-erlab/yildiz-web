@@ -2,29 +2,47 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yildiz · Joyería en Luque</title>
   <meta name="description" content="Collares, anillos, aretes y pulseras. Arma tu pedido en la web, elige el color de la caja y envíalo por WhatsApp, o visítanos en Luque.">
+  <link rel="canonical" href="https://f-erlab.github.io/yildiz-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yildiz">
+  <meta property="og:locale" content="es_PY">
+  <meta property="og:title" content="Yildiz · Joyería en Luque">
+  <meta property="og:description" content="Collares, anillos, aretes y pulseras. Arma tu pedido en la web, elige el color de la caja y envíalo por WhatsApp, o visítanos en Luque.">
+  <meta property="og:url" content="https://f-erlab.github.io/yildiz-web/">
+  <meta property="og:image" content="https://f-erlab.github.io/yildiz-web/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo de Yildiz en letras metálicas sobre una pared café">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#5d413c">
-  <link rel="icon" href="img/favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="img/icono-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="img/favicon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="pedido.js" defer></script>
+  <script src="consentimiento.js" defer></script>
 </head>
 <body>
 
   <a href="#contenido" class="saltar">Saltar al contenido</a>
 
   <header class="cabecera">
-    <a href="./" class="marca"><img src="img/logotipo-crema.png" alt="Yildiz, inicio" width="900" height="358"></a>
+    <a href="./" class="marca"><img src="img/logotipo-crema.webp" alt="Yildiz, inicio" width="420" height="167"></a>
     <nav aria-label="Principal">
       <a href="#joyas">Joyas</a>
       <a href="#cajas">Cajas</a>
       <a href="#tienda">Tienda</a>
     </nav>
-    <button type="button" class="abrir-pedido" aria-haspopup="dialog">Tu pedido <span class="contador" data-contador>0</span></button>
+    <button type="button" class="abrir-pedido" aria-haspopup="dialog"><span class="abrir-pedido__texto">Tu pedido</span><svg class="abrir-pedido__icono" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><span class="contador" data-contador>0</span></button>
   </header>
 
   <main id="contenido">
@@ -32,34 +50,34 @@
     <section class="mostrador" aria-labelledby="titulo">
       <ul class="mostrador__bandejas" role="list">
           <li class="pieza bandeja pieza--collar" data-id="collar-estrella" data-nombre="Collar con dije de estrella" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/collar-estrella.webp" alt="" width="900" height="900">
+            <img class="pieza__foto" src="img/ejemplo/collar-estrella-600.webp" srcset="img/ejemplo/collar-estrella-600.webp 600w, img/ejemplo/collar-estrella.webp 900w" sizes="(max-width: 640px) 340px, 620px" alt="Collar dorado con un dije en forma de estrella de cuatro puntas, imagen de ejemplo" width="900" height="900" fetchpriority="high">
             <div class="etiqueta">
               <h2>Collar con dije de estrella</h2>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Collar con dije de estrella al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza bandeja pieza--anillo" data-id="anillo-piedra" data-talla data-nombre="Anillo con piedra" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900">
+            <img class="pieza__foto" src="img/ejemplo/anillo-piedra-600.webp" srcset="img/ejemplo/anillo-piedra-600.webp 600w, img/ejemplo/anillo-piedra.webp 900w" sizes="(max-width: 640px) 170px, 300px" alt="Anillo dorado con una piedra transparente, imagen de ejemplo" width="900" height="900">
             <div class="etiqueta">
               <h2>Anillo con piedra</h2>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo con piedra al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza bandeja pieza--pulsera" data-id="pulsera-eslabones" data-nombre="Pulsera de eslabones" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones.webp" alt="" width="900" height="900">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones-600.webp" srcset="img/ejemplo/pulsera-eslabones-600.webp 600w, img/ejemplo/pulsera-eslabones.webp 900w" sizes="(max-width: 640px) 185px, 340px" alt="Pulsera dorada de eslabones ovalados, imagen de ejemplo" width="900" height="900">
             <div class="etiqueta">
               <h2>Pulsera de eslabones</h2>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Pulsera de eslabones al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza bandeja pieza--aretes" data-id="aretes-colgantes" data-nombre="Aretes colgantes" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes.webp" alt="" width="900" height="900">
+            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes-600.webp" srcset="img/ejemplo/aretes-colgantes-600.webp 600w, img/ejemplo/aretes-colgantes.webp 900w" sizes="(max-width: 640px) 170px, 360px" alt="Par de aretes dorados con estrellas que cuelgan de una cadena corta, imagen de ejemplo" width="900" height="900">
             <div class="etiqueta">
               <h2>Aretes colgantes</h2>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Aretes colgantes al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
@@ -76,107 +94,107 @@
     <section id="joyas" class="joyas" aria-labelledby="joyas-titulo">
       <div class="joyas__cabeza">
         <h2 id="joyas-titulo">Todas las bandejas</h2>
-        <p>Las piezas son imágenes de ejemplo mientras llegan las fotos de cada joya.</p>
+        <p><span data-aviso-precio>Los precios te los confirmamos por WhatsApp.</span> Las imágenes son de ejemplo mientras llegan las fotos de cada joya.</p>
       </div>
       <div class="joyas__bandejas">
-        <section class="bandeja bandeja--dos" aria-labelledby="t-collares">
+        <section class="grupo grupo--dos grupo--collares" aria-labelledby="t-collares">
           <h3 id="t-collares">Collares</h3>
-          <ul class="huecos" role="list">
+          <ul class="huecos bandeja" role="list">
           <li class="pieza" data-id="collar-estrella" data-nombre="Collar con dije de estrella" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/collar-estrella.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/collar-estrella-600.webp" srcset="img/ejemplo/collar-estrella-600.webp 600w, img/ejemplo/collar-estrella.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Collar dorado con un dije en forma de estrella de cuatro puntas, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Collar con dije de estrella</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Collar con dije de estrella al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="collar-redondo" data-nombre="Collar con dije redondo" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/collar-redondo.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/collar-redondo-600.webp" srcset="img/ejemplo/collar-redondo-600.webp 600w, img/ejemplo/collar-redondo.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Collar dorado con un dije redondo que lleva una estrella grabada, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Collar con dije redondo</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Collar con dije redondo al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           </ul>
         </section>
-        <section class="bandeja bandeja--tres" aria-labelledby="t-anillos">
-          <div class="bandeja__cabeza">
+        <section class="grupo grupo--tres" aria-labelledby="t-anillos">
+          <div class="grupo__cabeza">
             <h3 id="t-anillos">Anillos</h3>
             <button type="button" class="abrir-guia" aria-haspopup="dialog">Cómo saber tu talla</button>
           </div>
-          <ul class="huecos" role="list">
+          <ul class="huecos bandeja" role="list">
           <li class="pieza" data-id="anillo-liso" data-talla data-nombre="Anillo liso" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/anillo-liso.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/anillo-liso-600.webp" srcset="img/ejemplo/anillo-liso-600.webp 600w, img/ejemplo/anillo-liso.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Anillo dorado liso, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo liso</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo liso al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="anillo-piedra" data-talla data-nombre="Anillo con piedra" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/anillo-piedra.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/anillo-piedra-600.webp" srcset="img/ejemplo/anillo-piedra-600.webp 600w, img/ejemplo/anillo-piedra.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Anillo dorado con una piedra transparente, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo con piedra</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo con piedra al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="anillo-estrella" data-talla data-nombre="Anillo con estrella" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/anillo-estrella.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/anillo-estrella-600.webp" srcset="img/ejemplo/anillo-estrella-600.webp 600w, img/ejemplo/anillo-estrella.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Anillo dorado con una estrella de cuatro puntas, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Anillo con estrella</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Anillo con estrella al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           </ul>
         </section>
-        <section class="bandeja bandeja--tres" aria-labelledby="t-pulseras">
+        <section class="grupo grupo--tres" aria-labelledby="t-pulseras">
           <h3 id="t-pulseras">Pulseras</h3>
-          <ul class="huecos" role="list">
+          <ul class="huecos bandeja" role="list">
           <li class="pieza" data-id="pulsera-eslabones" data-nombre="Pulsera de eslabones" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-eslabones-600.webp" srcset="img/ejemplo/pulsera-eslabones-600.webp 600w, img/ejemplo/pulsera-eslabones.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Pulsera dorada de eslabones ovalados, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Pulsera de eslabones</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Pulsera de eslabones al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="pulsera-rigida" data-nombre="Pulsera rígida" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/pulsera-rigida.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-rigida-600.webp" srcset="img/ejemplo/pulsera-rigida-600.webp 600w, img/ejemplo/pulsera-rigida.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Pulsera dorada rígida, abierta y con una esfera en cada punta, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Pulsera rígida</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Pulsera rígida al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="pulsera-ajustable" data-nombre="Pulsera ajustable" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/pulsera-ajustable.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/pulsera-ajustable-600.webp" srcset="img/ejemplo/pulsera-ajustable-600.webp 600w, img/ejemplo/pulsera-ajustable.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Pulsera dorada de cadena fina, ajustable y con una estrella pequeña, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Pulsera ajustable</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Pulsera ajustable al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           </ul>
         </section>
-        <section class="bandeja bandeja--dos" aria-labelledby="t-aretes">
+        <section class="grupo grupo--dos" aria-labelledby="t-aretes">
           <h3 id="t-aretes">Aretes</h3>
-          <ul class="huecos" role="list">
+          <ul class="huecos bandeja" role="list">
           <li class="pieza" data-id="aretes-colgantes" data-nombre="Aretes colgantes" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/aretes-colgantes-600.webp" srcset="img/ejemplo/aretes-colgantes-600.webp 600w, img/ejemplo/aretes-colgantes.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Par de aretes dorados con estrellas que cuelgan de una cadena corta, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Aretes colgantes</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Aretes colgantes al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
           <li class="pieza" data-id="aretes-argollas" data-nombre="Argollas" data-precio="">
-            <img class="pieza__foto" src="img/ejemplo/aretes-argollas.webp" alt="" width="900" height="900" loading="lazy">
+            <img class="pieza__foto" src="img/ejemplo/aretes-argollas-600.webp" srcset="img/ejemplo/aretes-argollas-600.webp 600w, img/ejemplo/aretes-argollas.webp 900w" sizes="(max-width: 640px) 220px, 300px" alt="Par de argollas doradas, imagen de ejemplo" width="900" height="900" loading="lazy">
             <div class="etiqueta">
               <h4>Argollas</h4>
-              <p class="precio">Precio a confirmar</p>
+              <p class="precio" hidden></p>
             </div>
             <button type="button" class="agregar" aria-label="Agregar Argollas al pedido"><span class="agregar__texto">Agregar</span></button>
           </li>
@@ -186,11 +204,11 @@
     </section>
 
     <section id="cajas" class="cajas" aria-labelledby="cajas-titulo">
-      <div class="cajas__fotos" aria-hidden="true">
-        <img data-caja="cafe" src="img/caja-cafe.jpg" alt="" width="1188" height="845" loading="lazy">
-        <img data-caja="durazno" src="img/caja-beige.jpg" alt="" width="1188" height="845" loading="lazy">
-        <img data-caja="coral" src="img/caja-coral.jpg" alt="" width="1188" height="845" loading="lazy">
-        <img data-caja="turquesa" src="img/caja-turquesa.jpg" alt="" width="1188" height="845" loading="lazy">
+      <div class="cajas__fotos" role="img" aria-label="Caja Yildiz abierta, con papel de seda y una tarjeta, en el color elegido">
+        <img data-caja="cafe" src="img/caja-cafe.webp" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="durazno" src="img/caja-beige.webp" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="coral" src="img/caja-coral.webp" alt="" width="1188" height="845" loading="lazy">
+        <img data-caja="turquesa" src="img/caja-turquesa.webp" alt="" width="1188" height="845" loading="lazy">
       </div>
       <div class="cajas__texto">
         <h2 id="cajas-titulo">Para regalar o para ti, sale en su caja</h2>
@@ -206,7 +224,7 @@
     </section>
 
     <section class="nombre" aria-labelledby="nombre-titulo">
-      <img src="img/logo-metal.jpg" alt="Logotipo de Yildiz en letras metálicas sobre una pared café" width="1314" height="876" loading="lazy">
+      <img src="img/logo-metal.webp" alt="Logotipo de Yildiz en letras metálicas sobre una pared café" width="1314" height="876" loading="lazy">
       <div class="nombre__texto">
         <h2 id="nombre-titulo">Yildiz quiere decir estrella</h2>
         <p>Es la palabra en turco para estrella. Por eso la estrella aparece en el logo, en el papel de nuestras cajas y en muchas de las joyas.</p>
@@ -249,14 +267,19 @@
   </main>
 
   <footer class="pie">
-    <img src="img/isotipo-crema.png" alt="" width="900" height="839" loading="lazy">
+    <img src="img/isotipo-crema.webp" alt="" width="180" height="168" loading="lazy">
     <p>© 2026 Yildiz, Luque</p>
-    <a href="https://wa.me/595987895853" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <nav class="pie__enlaces" aria-label="Información">
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos y condiciones</a>
+      <button type="button" data-cookies hidden>Cookies</button>
+      <a href="https://wa.me/595987895853" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </nav>
   </footer>
 
   <dialog class="pedido" aria-labelledby="pedido-titulo" data-caja="cafe">
     <div class="pedido__tapa">
-      <img src="img/logotipo-crema.png" alt="" width="900" height="358">
+      <img src="img/logotipo-crema.webp" alt="" width="420" height="167" loading="lazy">
       <button type="button" class="cerrar" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div class="pedido__cuerpo">
@@ -275,8 +298,9 @@
             <label class="color"><input type="radio" name="caja-pedido" value="turquesa"><span class="color__muestra color__muestra--turquesa"></span>Turquesa</label>
         </fieldset>
         <label class="nota">Nota para la tienda (opcional)
-          <textarea rows="2" maxlength="300" placeholder="Fecha del regalo, alguna duda…"></textarea>
+          <textarea rows="2" maxlength="300" placeholder="Fecha del regalo, alguna duda…" aria-describedby="nota-limite"></textarea>
         </label>
+        <p class="error" id="nota-limite" role="status" hidden>Llegaste al máximo de 300 caracteres.</p>
         <div class="total"><span>Total</span><strong data-total>A confirmar</strong></div>
         <a class="boton enviar" target="_blank" rel="noopener" href="https://wa.me/595987895853">Enviar pedido por WhatsApp</a>
         <p class="pedido__aviso">Aún no pagas nada. Te confirmamos precio, pago y entrega por WhatsApp.</p>
@@ -327,8 +351,9 @@
               <h3>Con una tira de papel</h3>
               <p>Rodea la base del dedo sin apretar, marca donde se juntan los extremos y mide hasta la marca con una regla.</p>
               <label>Largo en milímetros
-                <input type="text" inputmode="decimal" autocomplete="off" data-medida="contorno" placeholder="54" aria-describedby="guia-resultado">
+                <input type="text" inputmode="decimal" autocomplete="off" data-medida="contorno" placeholder="54" maxlength="6" aria-describedby="error-contorno guia-resultado">
               </label>
+              <p class="error" id="error-contorno" role="alert" hidden></p>
             </div>
           </div>
           <div class="guia__metodo">
@@ -337,8 +362,9 @@
               <h3>Con un anillo que te queda bien</h3>
               <p>Mide el hueco por dentro, de borde a borde, pasando por el centro.</p>
               <label>Ancho del hueco en milímetros
-                <input type="text" inputmode="decimal" autocomplete="off" data-medida="diametro" placeholder="17,2" aria-describedby="guia-resultado">
+                <input type="text" inputmode="decimal" autocomplete="off" data-medida="diametro" placeholder="17,2" maxlength="6" aria-describedby="error-diametro guia-resultado">
               </label>
+              <p class="error" id="error-diametro" role="alert" hidden></p>
             </div>
           </div>
           <p class="guia__consejo">Mide al final del día, con las manos tibias, y comprueba que la tira pase por el nudillo. La medida en casa es aproximada: la tienda confirma la talla antes de preparar el anillo.</p>

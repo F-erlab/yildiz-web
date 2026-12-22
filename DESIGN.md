@@ -60,6 +60,14 @@ components:
     textColor: "{colors.crema}"
     rounded: "{rounded.pastilla}"
     padding: "14px 30px"
+  button-agregar:
+    backgroundColor: "transparent"
+    textColor: "{colors.crema}"
+    rounded: "{rounded.pastilla}"
+    padding: "8px 18px"
+  button-agregar-hover:
+    backgroundColor: "{colors.crema}"
+    textColor: "{colors.tinta}"
   etiqueta:
     backgroundColor: "{colors.crema}"
     textColor: "{colors.tinta}"
@@ -86,12 +94,12 @@ Los colores de la guía son fijos; terciopelo, bandeja y tintas son tonos más o
 
 - **Terciopelo** (#5d413c) y **bandeja** (#4c332e): mostrador, cabecera y pie, con grano fino.
 - **Crema** (#ECEAE6): texto sobre terciopelo, etiquetas y panel del pedido.
-- **Coral** (#FF8D6B): solo acciones de compra y el contador con piezas.
+- **Coral** (#FF8D6B): solo la acción principal de cada pantalla (abrir el catálogo, confirmar la talla, enviar el pedido) y el contador con piezas.
 - **Turquesa** (#19D3C5): confirmación de "Agregado" y caja turquesa.
 - **Durazno** (#F3CFB2): fondo de la tienda y nombres de las bandejas.
 - **Café, durazno, coral y verde**: tapas de las cuatro cajas.
 
-**The Coral Buys Rule.** Si no agrega, abre el catálogo o envía el pedido, no es coral.
+**The Coral Buys Rule.** Si no abre el catálogo, confirma la talla o envía el pedido, no es coral. "Agregar" se repite en cada joya, así que va en contorno crema: el color del catálogo lo ponen las joyas.
 
 ## Typography
 
@@ -99,7 +107,7 @@ Una sola familia, Museo Sans según la guía, con Mulish como respaldo web. Peso
 
 ## Layout
 
-Primera pantalla en escritorio: collar grande, anillo sobre pulsera, aretes altos; debajo, titular a la izquierda y acción a la derecha. En teléfono el titular y la acción van primero. El catálogo usa cinco columnas: bandejas de dos y de tres huecos alternadas. En teléfono, las bandejas de tres se deslizan de lado.
+Primera pantalla en escritorio: collar grande, anillo sobre pulsera, aretes altos; debajo, titular a la izquierda y acción a la derecha. En teléfono el titular y la acción van primero. El catálogo usa cinco columnas: bandejas de dos y de tres huecos alternadas. El nombre de cada bandeja va encima, sobre el mostrador, y las fotos miden lo mismo en todas para que nombres y botones queden a la misma altura. En teléfono, las bandejas de tres se deslizan de lado y la cabecera conserva los tres enlaces; el pedido se reduce a icono y contador.
 
 Puntos de quiebre: 1240px, 1000px y 640px.
 
@@ -113,10 +121,15 @@ Papel casi recto (3px), muestras de caja 5px, bandejas 14px, botones en pastilla
 
 ## Components
 
-- **Pieza:** foto, etiqueta con nombre y precio, y botón "Agregar". Al pasar el ratón la joya se levanta 7px.
+- **Pieza:** foto, nombre y botón "Agregar" en contorno. En la portada el nombre va en etiqueta de papel, que nunca tapa la joya; en el catálogo va directo sobre el terciopelo. El precio aparece en cuanto alguna joya lo tiene; mientras tanto se avisa una sola vez en el encabezado. Las cadenas de los collares salen por el borde de la bandeja. Al pasar el ratón la joya se levanta 7px.
 - **Selector de caja:** muestras cuadradas en dos tonos, tapa y forro; el mismo valor en la sección Cajas y en el pedido.
 - **Pedido:** panel lateral en escritorio, hoja inferior en teléfono. La cabecera es la tapa de la caja elegida.
 - **Tallas:** ventana centrada en escritorio, hoja inferior en teléfono. Tallas en casillas de 48px, la elegida en tinta; guía para medir en casa plegada debajo y acción fija al pie.
+
+- **Página de texto:** papel crema con texto en tinta, una columna de 66 caracteres. Los datos por completar van resaltados en durazno.
+- **404:** una bandeja vacía con su etiqueta y un solo botón coral para volver.
+- **Error de campo:** texto #a3341a debajo del campo y borde del mismo color.
+- **Aviso de cookies:** tarjeta crema abajo a la izquierda, con "Rechazar" y "Aceptar" del mismo peso.
 
 ## Motion
 

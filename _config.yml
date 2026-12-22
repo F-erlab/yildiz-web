@@ -1,0 +1,5 @@
+# GitHub Pages: las notas internas quedan en el repositorio, no en la web
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - README.md
